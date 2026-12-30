@@ -1,0 +1,292 @@
+{
+  "base": {
+    "schema_version": "1.0",
+    "tenant_id": "fictional-construction",
+    "data_mode": "synthetic",
+    "as_of": "2026-12-26",
+    "source_records": [
+      {
+        "id": "S1",
+        "tenant_id": "fictional-construction",
+        "section": "strategy",
+        "observed_at": "2026-12-25",
+        "data": {
+          "growth_requested": true,
+          "goal_revenue_cents": 20000000
+        }
+      },
+      {
+        "id": "S2",
+        "tenant_id": "fictional-construction",
+        "section": "finance",
+        "observed_at": "2026-12-25",
+        "data": {
+          "revenue_cents": 18000000,
+          "direct_cost_cents": 15000000,
+          "overhead_cents": 3500000,
+          "cash_cents": 1500000,
+          "monthly_net_outflow_cents": 1000000,
+          "fixed_cost_cents": 2500000,
+          "contribution_margin_bps": 4000
+        }
+      },
+      {
+        "id": "S3",
+        "tenant_id": "fictional-construction",
+        "section": "operations",
+        "observed_at": "2026-12-25",
+        "data": {
+          "backlog": 5,
+          "backlog_target": 8,
+          "cycle_days": 4,
+          "cycle_target_days": 5
+        }
+      },
+      {
+        "id": "S4",
+        "tenant_id": "fictional-construction",
+        "section": "marketing",
+        "observed_at": "2026-12-25",
+        "data": {
+          "qualified_leads": 10,
+          "won_clients": 2,
+          "spend_cents": 400000,
+          "attributed_gross_profit_cents": 900000,
+          "growth_requested": true
+        }
+      },
+      {
+        "id": "S5",
+        "tenant_id": "fictional-construction",
+        "section": "hr",
+        "observed_at": "2026-12-25",
+        "data": {
+          "capacity_hours": 420,
+          "required_hours": 465
+        }
+      },
+      {
+        "id": "S6",
+        "tenant_id": "fictional-construction",
+        "section": "customer",
+        "observed_at": "2026-12-25",
+        "data": {
+          "open_complaints": 3,
+          "response_hours": 36,
+          "response_target_hours": 24
+        }
+      },
+      {
+        "id": "S7",
+        "tenant_id": "fictional-construction",
+        "section": "compliance",
+        "observed_at": "2026-12-25",
+        "data": {
+          "review_due": "2026-12-29",
+          "evidence_complete": false
+        }
+      }
+    ]
+  },
+  "aggregates": {
+    "leadership": {
+      "id": "AGG1",
+      "tenant_id": "fictional-construction",
+      "role_id": "leadership",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "milestones_completed": 9,
+        "milestones_due": 10
+      }
+    },
+    "finance": {
+      "id": "AGG2",
+      "tenant_id": "fictional-construction",
+      "role_id": "finance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "collected_cents": 17000000,
+        "invoiced_cents": 18000000
+      }
+    },
+    "operations": {
+      "id": "AGG3",
+      "tenant_id": "fictional-construction",
+      "role_id": "operations",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "units_on_time": 7,
+        "units_due": 10
+      }
+    },
+    "marketing": {
+      "id": "AGG4",
+      "tenant_id": "fictional-construction",
+      "role_id": "marketing",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "qualified_conversions": 2,
+        "qualified_inquiries": 10
+      }
+    },
+    "hr": {
+      "id": "AGG5",
+      "tenant_id": "fictional-construction",
+      "role_id": "hr",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "covered_critical_shifts": 9,
+        "required_critical_shifts": 10
+      }
+    },
+    "customer": {
+      "id": "AGG6",
+      "tenant_id": "fictional-construction",
+      "role_id": "customer",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "issues_closed_on_time": 3,
+        "issues_due": 5
+      }
+    },
+    "compliance": {
+      "id": "AGG7",
+      "tenant_id": "fictional-construction",
+      "role_id": "compliance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "reviewed_releases": 8,
+        "regulated_releases": 8
+      }
+    }
+  },
+  "reconciliation": {
+    "id": "REC1",
+    "tenant_id": "fictional-construction",
+    "observed_at": "2026-12-25",
+    "ledger_revenue_cents": 18000000,
+    "ledger_direct_cost_cents": 15000000,
+    "ledger_overhead_cents": 3500000
+  },
+  "receipts": {
+    "leadership": {
+      "id": "OUT-leadership",
+      "tenant_id": "fictional-construction",
+      "role_id": "leadership",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "milestones_completed": 8,
+        "milestones_due": 10
+      },
+      "baseline_id": "AGG1",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "finance": {
+      "id": "OUT-finance",
+      "tenant_id": "fictional-construction",
+      "role_id": "finance",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "collected_cents": 17400000,
+        "invoiced_cents": 18000000
+      },
+      "baseline_id": "AGG2",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "operations": {
+      "id": "OUT-operations",
+      "tenant_id": "fictional-construction",
+      "role_id": "operations",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "units_on_time": 19,
+        "units_due": 20
+      },
+      "baseline_id": "AGG3",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "marketing": {
+      "id": "OUT-marketing",
+      "tenant_id": "fictional-construction",
+      "role_id": "marketing",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "qualified_conversions": 1,
+        "qualified_inquiries": 10
+      },
+      "baseline_id": "AGG4",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "hr": {
+      "id": "OUT-hr",
+      "tenant_id": "fictional-construction",
+      "role_id": "hr",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "covered_critical_shifts": 10,
+        "required_critical_shifts": 10
+      },
+      "baseline_id": "AGG5",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "customer": {
+      "id": "OUT-customer",
+      "tenant_id": "fictional-construction",
+      "role_id": "customer",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "issues_closed_on_time": 4,
+        "issues_due": 5
+      },
+      "baseline_id": "AGG6",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "compliance": {
+      "id": "OUT-compliance",
+      "tenant_id": "fictional-construction",
+      "role_id": "compliance",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "reviewed_releases": 8,
+        "regulated_releases": 8
+      },
+      "baseline_id": "AGG7",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    }
+  }
+}

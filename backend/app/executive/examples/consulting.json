@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "tenant_id": "fictional-consulting",
+  "data_mode": "synthetic",
+  "as_of": "2026-12-26",
+  "source_records": [
+    {
+      "id": "S1",
+      "tenant_id": "fictional-consulting",
+      "section": "strategy",
+      "observed_at": "2026-12-25",
+      "data": {
+        "growth_requested": true,
+        "goal_revenue_cents": 8500000
+      }
+    },
+    {
+      "id": "S2",
+      "tenant_id": "fictional-consulting",
+      "section": "finance",
+      "observed_at": "2026-12-25",
+      "data": {
+        "revenue_cents": 7000000,
+        "direct_cost_cents": 3200000,
+        "overhead_cents": 2000000,
+        "cash_cents": 3000000,
+        "monthly_net_outflow_cents": 1000000,
+        "fixed_cost_cents": 2000000,
+        "contribution_margin_bps": 5400
+      }
+    },
+    {
+      "id": "S3",
+      "tenant_id": "fictional-consulting",
+      "section": "operations",
+      "observed_at": "2026-12-25",
+      "data": {
+        "backlog": 4,
+        "backlog_target": 3,
+        "cycle_days": 6,
+        "cycle_target_days": 5
+      }
+    },
+    {
+      "id": "S4",
+      "tenant_id": "fictional-consulting",
+      "section": "marketing",
+      "observed_at": "2026-12-25",
+      "data": {
+        "qualified_leads": 50,
+        "won_clients": 10,
+        "spend_cents": 180000,
+        "attributed_gross_profit_cents": 820000,
+        "growth_requested": true
+      }
+    },
+    {
+      "id": "S5",
+      "tenant_id": "fictional-consulting",
+      "section": "hr",
+      "observed_at": "2026-12-25",
+      "data": {
+        "capacity_hours": 160,
+        "required_hours": 155
+      }
+    },
+    {
+      "id": "S6",
+      "tenant_id": "fictional-consulting",
+      "section": "customer",
+      "observed_at": "2026-12-25",
+      "data": {
+        "open_complaints": 0,
+        "response_hours": 20,
+        "response_target_hours": 24
+      }
+    },
+    {
+      "id": "S7",
+      "tenant_id": "fictional-consulting",
+      "section": "compliance",
+      "observed_at": "2026-12-25",
+      "data": {
+        "review_due": "2026-12-29",
+        "evidence_complete": false
+      }
+    }
+  ]
+}

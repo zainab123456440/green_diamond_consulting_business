@@ -1,0 +1,26 @@
+# Membership access and usage requirements — price-free developer brief
+December 27, 2026. Functional tiers for scoping; exact numerical allowances remain owner-configured and are NOT final approved commercial terms. Do not invent quotas, make anything unlimited or hard-code retail amounts. Both products must support reusable company onboarding and separate, isolated company knowledge and permissions.
+
+| Product / tier | Intended functional scope | Access and usage treatment |
+|---|---|---|
+| Marketing Essential | Bounded research, strategy and bilingual content/script drafts with basic review/reporting | Nine-role catalog; only purchased/enabled functions; bounded manual jobs and approved inputs; channels, run/token/output limits, seats and support set by admin. No live posting, sending or video generation automatically included. |
+| Marketing Growth | Essential plus enabled lead/CRM, follow-up/customer-service drafts and expanded executive reporting | Expanded admin-configured volumes; supported approved read-only connectors; scoped review queue. Enabling extra functions requires entitlement and permission, not merely paying a higher tier. |
+| Marketing Enterprise | Custom departments/knowledge, supported operations/reporting/integrations and training/support scope | Explicit organization/division/seat/connector permissions and agreed quotas; customization does not mean unlimited usage, unrestricted data or automatic external actions. |
+| Executive Essential | Seven-pillar assessment, evidence-linked findings, priorities and draft action plan | All seven core pillars, missing-data and material risk findings remain visible. Bounded manual assessments, reports and permitted seats; cadence and history/storage limits configurable. |
+| Executive Growth | Essential plus deeper KPI/action tracking, follow-up reassessments, history/comparison and progress reporting | Larger explicitly configured assessment/report limits and approved read-only source scope. Draft accountable owners, dates, baseline/target/verification; no autonomous decision authority. |
+| Executive Enterprise | Custom divisions/sectors, deeper supported integrations, management reporting and tailored onboarding/support | Explicit organization/division/seat/role rights and finite approved quotas; separate client-data isolation and acceptance tests before client use. |
+
+Names/scopes reflect current proposed Essential/Growth/Enterprise architecture, not a launch commitment. Numerical runs/month, calls/run, token/input/output caps, video minutes, channels/connectors, seats, companies, reporting cadence, storage/retention, support and grace periods are not yet finalized. Implement settings for them; inactive/unconfigured paid usage must be denied, not interpreted as unlimited. Owner confirms these after measured usage/cost and the accepted scope. Do not substitute historical simulation quotas as approved membership entitlements.
+
+## Required entitlement controls
+- Separate product + tier + organization + member role + active/expiry state. One company must never see another company's data, jobs, logs, files or exports.
+- Derive workspace and authorization server-side. Green Diamond admin manages plans/limits and approved knowledge. Customer owner/admin/member/reviewer capabilities must be explicit; customers cannot grant themselves higher tiers, other companies or new connectors.
+- Each job checks entitlement, permitted role/function, finite remaining run/call/token/cost budget and data permission before any provider call. Persist usage and reservations atomically. Show remaining allowances and a clear limit-reached status; no unapproved overages or automatic upgrade/charge.
+- Distinguish purchased content/video preparation from actual rendering/API minutes, platform publishing and live metrics. These only work with separately authorized integrations and budget.
+- Test plan transitions, end dates and cancellation/expiry rules; preserve history under agreed retention. Define upgrades/downgrades/reset dates with owner; never silently reset unresolved usage or spending holds.
+- Kajabi offer-to-entitlement mapping is configurable without exposing retail prices in source or this brief. Map the two product families independently; a bundle must explicitly grant each purchased product/tier. Checkout/display pricing stays owner-private here.
+- English/Spanish UI/outputs; mobile/desktop; human approval queue; export; clear unavailable/missing evidence instead of fabricated activity. No member tier removes approval, cost-stop or data protections.
+- Client onboarding collects industry, objectives, authorized non-sensitive aggregates, company-specific knowledge, source/connector permissions and limits; validate with two fictional companies before any real client rollout. No PHI or credentials in agent context.
+
+## Seller response required
+For each feature mark included in $150 / separately scoped / unsupported, and give a concrete deliverable and test. Confirm seven-day feasibility and recurring provider/hosting costs. An owner-only 16-role synthetic proof is distinct from full commercial membership release. Do not promise the latter without implementing/testing its gates.

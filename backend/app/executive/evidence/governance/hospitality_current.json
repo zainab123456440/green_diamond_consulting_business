@@ -1,0 +1,292 @@
+{
+  "base": {
+    "schema_version": "1.0",
+    "tenant_id": "fictional-hospitality",
+    "data_mode": "synthetic",
+    "as_of": "2026-12-26",
+    "source_records": [
+      {
+        "id": "S1",
+        "tenant_id": "fictional-hospitality",
+        "section": "strategy",
+        "observed_at": "2026-12-25",
+        "data": {
+          "growth_requested": true,
+          "goal_revenue_cents": 11200000
+        }
+      },
+      {
+        "id": "S2",
+        "tenant_id": "fictional-hospitality",
+        "section": "finance",
+        "observed_at": "2026-12-25",
+        "data": {
+          "revenue_cents": 9000000,
+          "direct_cost_cents": 6000000,
+          "overhead_cents": 2000000,
+          "cash_cents": 2400000,
+          "monthly_net_outflow_cents": 800000,
+          "fixed_cost_cents": 2500000,
+          "contribution_margin_bps": 4000
+        }
+      },
+      {
+        "id": "S3",
+        "tenant_id": "fictional-hospitality",
+        "section": "operations",
+        "observed_at": "2026-12-25",
+        "data": {
+          "backlog": 9,
+          "backlog_target": 4,
+          "cycle_days": 7,
+          "cycle_target_days": 3
+        }
+      },
+      {
+        "id": "S4",
+        "tenant_id": "fictional-hospitality",
+        "section": "marketing",
+        "observed_at": "2026-12-25",
+        "data": {
+          "qualified_leads": 25,
+          "won_clients": 5,
+          "spend_cents": 120000,
+          "attributed_gross_profit_cents": 300000,
+          "growth_requested": true
+        }
+      },
+      {
+        "id": "S5",
+        "tenant_id": "fictional-hospitality",
+        "section": "hr",
+        "observed_at": "2026-12-25",
+        "data": {
+          "capacity_hours": 260,
+          "required_hours": 250
+        }
+      },
+      {
+        "id": "S6",
+        "tenant_id": "fictional-hospitality",
+        "section": "customer",
+        "observed_at": "2026-12-25",
+        "data": {
+          "open_complaints": 2,
+          "response_hours": 18,
+          "response_target_hours": 24
+        }
+      },
+      {
+        "id": "S7",
+        "tenant_id": "fictional-hospitality",
+        "section": "compliance",
+        "observed_at": "2026-12-25",
+        "data": {
+          "review_due": "2026-12-29",
+          "evidence_complete": false
+        }
+      }
+    ]
+  },
+  "aggregates": {
+    "leadership": {
+      "id": "AGG1",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "leadership",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "milestones_completed": 10,
+        "milestones_due": 12
+      }
+    },
+    "finance": {
+      "id": "AGG2",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "finance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "collected_cents": 14700000,
+        "invoiced_cents": 15000000
+      }
+    },
+    "operations": {
+      "id": "AGG3",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "operations",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "units_on_time": 97,
+        "units_due": 100
+      }
+    },
+    "marketing": {
+      "id": "AGG4",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "marketing",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "qualified_conversions": 12,
+        "qualified_inquiries": 40
+      }
+    },
+    "hr": {
+      "id": "AGG5",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "hr",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "covered_critical_shifts": 20,
+        "required_critical_shifts": 20
+      }
+    },
+    "customer": {
+      "id": "AGG6",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "customer",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "issues_closed_on_time": 18,
+        "issues_due": 20
+      }
+    },
+    "compliance": {
+      "id": "AGG7",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "compliance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "reviewed_releases": 10,
+        "regulated_releases": 10
+      }
+    }
+  },
+  "reconciliation": {
+    "id": "REC1",
+    "tenant_id": "fictional-hospitality",
+    "observed_at": "2026-12-25",
+    "ledger_revenue_cents": 9000000,
+    "ledger_direct_cost_cents": 6000000,
+    "ledger_overhead_cents": 2000000
+  },
+  "receipts": {
+    "leadership": {
+      "id": "OUT-leadership",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "leadership",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "milestones_completed": 11,
+        "milestones_due": 12
+      },
+      "baseline_id": "AGG1",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "finance": {
+      "id": "OUT-finance",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "finance",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "collected_cents": 14800000,
+        "invoiced_cents": 15000000
+      },
+      "baseline_id": "AGG2",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "operations": {
+      "id": "OUT-operations",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "operations",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "units_on_time": 19,
+        "units_due": 20
+      },
+      "baseline_id": "AGG3",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "marketing": {
+      "id": "OUT-marketing",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "marketing",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "qualified_conversions": 14,
+        "qualified_inquiries": 40
+      },
+      "baseline_id": "AGG4",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "hr": {
+      "id": "OUT-hr",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "hr",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "covered_critical_shifts": 19,
+        "required_critical_shifts": 20
+      },
+      "baseline_id": "AGG5",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "customer": {
+      "id": "OUT-customer",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "customer",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "issues_closed_on_time": 20,
+        "issues_due": 20
+      },
+      "baseline_id": "AGG6",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    },
+    "compliance": {
+      "id": "OUT-compliance",
+      "tenant_id": "fictional-hospitality",
+      "role_id": "compliance",
+      "observed_at": "2026-12-25",
+      "period_start": "2026-11-25",
+      "period_end": "2026-12-24",
+      "data": {
+        "reviewed_releases": 9,
+        "regulated_releases": 10
+      },
+      "baseline_id": "AGG7",
+      "reviewer_role": "independent-fixture-reviewer",
+      "independent_review": true
+    }
+  }
+}

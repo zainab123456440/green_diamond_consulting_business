@@ -1,0 +1,186 @@
+{
+  "base": {
+    "schema_version": "1.0",
+    "tenant_id": "fictional-consulting",
+    "data_mode": "synthetic",
+    "as_of": "2026-12-19",
+    "source_records": [
+      {
+        "id": "S1",
+        "tenant_id": "fictional-consulting",
+        "section": "strategy",
+        "observed_at": "2026-12-18",
+        "data": {
+          "growth_requested": true,
+          "goal_revenue_cents": 8500000
+        }
+      },
+      {
+        "id": "S2",
+        "tenant_id": "fictional-consulting",
+        "section": "finance",
+        "observed_at": "2026-12-18",
+        "data": {
+          "revenue_cents": 7000000,
+          "direct_cost_cents": 3200000,
+          "overhead_cents": 2000000,
+          "cash_cents": 3000000,
+          "monthly_net_outflow_cents": 1000000,
+          "fixed_cost_cents": 2000000,
+          "contribution_margin_bps": 5400
+        }
+      },
+      {
+        "id": "S3",
+        "tenant_id": "fictional-consulting",
+        "section": "operations",
+        "observed_at": "2026-12-18",
+        "data": {
+          "backlog": 4,
+          "backlog_target": 3,
+          "cycle_days": 6,
+          "cycle_target_days": 5
+        }
+      },
+      {
+        "id": "S4",
+        "tenant_id": "fictional-consulting",
+        "section": "marketing",
+        "observed_at": "2026-12-18",
+        "data": {
+          "qualified_leads": 50,
+          "won_clients": 10,
+          "spend_cents": 180000,
+          "attributed_gross_profit_cents": 820000,
+          "growth_requested": true
+        }
+      },
+      {
+        "id": "S5",
+        "tenant_id": "fictional-consulting",
+        "section": "hr",
+        "observed_at": "2026-12-18",
+        "data": {
+          "capacity_hours": 160,
+          "required_hours": 155
+        }
+      },
+      {
+        "id": "S6",
+        "tenant_id": "fictional-consulting",
+        "section": "customer",
+        "observed_at": "2026-12-18",
+        "data": {
+          "open_complaints": 0,
+          "response_hours": 20,
+          "response_target_hours": 24
+        }
+      },
+      {
+        "id": "S7",
+        "tenant_id": "fictional-consulting",
+        "section": "compliance",
+        "observed_at": "2026-12-18",
+        "data": {
+          "review_due": "2026-12-29",
+          "evidence_complete": false
+        }
+      }
+    ]
+  },
+  "aggregates": {
+    "leadership": {
+      "id": "AGG1",
+      "tenant_id": "fictional-consulting",
+      "role_id": "leadership",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "milestones_completed": 7,
+        "milestones_due": 9
+      }
+    },
+    "finance": {
+      "id": "AGG2",
+      "tenant_id": "fictional-consulting",
+      "role_id": "finance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "collected_cents": 6400000,
+        "invoiced_cents": 7000000
+      }
+    },
+    "operations": {
+      "id": "AGG3",
+      "tenant_id": "fictional-consulting",
+      "role_id": "operations",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "units_on_time": 17,
+        "units_due": 20
+      }
+    },
+    "marketing": {
+      "id": "AGG4",
+      "tenant_id": "fictional-consulting",
+      "role_id": "marketing",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "qualified_conversions": 9,
+        "qualified_inquiries": 50
+      }
+    },
+    "hr": {
+      "id": "AGG5",
+      "tenant_id": "fictional-consulting",
+      "role_id": "hr",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "covered_critical_shifts": 14,
+        "required_critical_shifts": 15
+      }
+    },
+    "customer": {
+      "id": "AGG6",
+      "tenant_id": "fictional-consulting",
+      "role_id": "customer",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "issues_closed_on_time": 8,
+        "issues_due": 10
+      }
+    },
+    "compliance": {
+      "id": "AGG7",
+      "tenant_id": "fictional-consulting",
+      "role_id": "compliance",
+      "observed_at": "2026-11-27",
+      "period_start": "2026-10-26",
+      "period_end": "2026-11-24",
+      "data": {
+        "reviewed_releases": 5,
+        "regulated_releases": 7
+      }
+    }
+  },
+  "reconciliation": {
+    "id": "REC1",
+    "tenant_id": "fictional-consulting",
+    "observed_at": "2026-12-18",
+    "ledger_revenue_cents": 7000000,
+    "ledger_direct_cost_cents": 3200000,
+    "ledger_overhead_cents": 2000000
+  },
+  "receipts": {}
+}

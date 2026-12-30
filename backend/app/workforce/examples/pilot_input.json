@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "workspace_id": "green_diamond_internal",
+  "data_mode": "synthetic",
+  "classification": "public_or_synthetic_no_sensitive_data",
+  "as_of": "2026-12-23T08:00:00-07:00",
+  "source_records": [
+    {"id":"S1","type":"campaign_brief","source":"Synthetic training scenario","observed_at":"2026-12-23T07:45:00-07:00","data":{"goal":"Educate contractor owners on preventing job margin leaks","audience":"English and Spanish small construction firms","cta":"Request a job profitability review"}},
+    {"id":"S2","type":"market_sources","source":"Synthetic workshop observation, not external market evidence","observed_at":"2026-12-23T07:40:00-07:00","data":{"observation":"Example workshop attendees ask how to separate labor, material and overhead costs","scope":"hypothetical"}},
+    {"id":"S3","type":"social_metrics","source":"Synthetic manually entered metrics","observed_at":"2026-12-23T07:30:00-07:00","data":{"platform":"Instagram","metric":"views","period":"2026-12-16 to 2026-12-22","current":1200,"prior_period":"2026-12-09 to 2026-12-15","prior":1000,"unit":"views"}},
+    {"id":"S4","type":"inquiries","source":"Synthetic inquiry queue","observed_at":"2026-12-23T07:35:00-07:00","data":{"inquiry_id":"demo-q1","text":"Do you help owners calculate job costs?","visibility":"sample"}},
+    {"id":"S5","type":"leads","source":"Synthetic CRM sample","observed_at":"2026-12-23T07:33:00-07:00","data":{"lead_id":"demo-l1","service":"Contractor consulting","consent_to_follow_up":true,"stage":"inquiry"}},
+    {"id":"S6","type":"lead_metrics","source":"Synthetic count","observed_at":"2026-12-23T07:30:00-07:00","data":{"metric":"opted-in inquiries","period":"2026-12-16 to 2026-12-22","count":1,"unit":"inquiries"}},
+    {"id":"S7","type":"publication_constraints","source":"Synthetic owner instructions","observed_at":"2026-12-23T07:40:00-07:00","data":{"channels":["Instagram"],"timezone":"America/Denver","authorized_live_accounts":[]}},
+    {"id":"S8","type":"asset_register","source":"Synthetic asset register","observed_at":"2026-12-23T07:42:00-07:00","data":{"approved_assets":[],"rights_status":"not approved"}}
+  ]
+}

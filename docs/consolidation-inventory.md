@@ -1,0 +1,25 @@
+# Consolidation inventory
+
+Both source folders were accessible during inspection. The original source folders remain in place and unchanged; only the selected items below were copied into this repository.
+
+## Retained
+
+| Source | Retained resources | Destination / purpose |
+|---|---|---|
+| `Green_Diamond_Seven_Pillar_and_Membership_Developer_Review_2026-12-27 (1)\latest_offline_pilot_v4\pilot` | Python runner, Executive, sector, governance, HTTP fixture service, two fixture-maintenance scripts, seven `agents\*.json`, `role_jobs.json`, six examples, and five tests | `backend\app\executive\`; preserves deterministic seven-pillar behavior, role instructions, fixture contracts and regression coverage |
+| Same `latest_offline_pilot_v4\pilot` | `evidence\governance\manifest.json`, four current and four previous snapshots; four English sector report fixtures and `home_care_input.json` | `backend\app\executive\evidence\`; required by read-only services and existing tests |
+| Source A root and `original_handoff_v1` | `Membership_Access_Tiers_NO_PRICES.md` and `DEVELOPER_REQUIREMENTS.md` | `docs\product-entitlements.md` and `docs\executive-acceptance.md`; preserve unpriced entitlement scope and technical acceptance gates |
+| `Green_Diamond_AI_Workforce_Developer_Proof_Handoff_v1 (2)` | `runner.py`, `verify_offline.py`, `owner_brief.py`, `dashboard_export.py`, all nine agent definitions, both knowledge files, both examples, and all three tests | `backend\app\workforce\`; preserves the separate nine-role workflow, prompts, claim controls and outputs |
+| Same Source B | `ROLE_ACCEPTANCE.md`, `docs\COST_CONTROL_REQUIREMENTS.md`, `docs\PROOF_ACCEPTANCE.md` | `docs\workforce-role-acceptance.md`, `docs\cost-control-requirements.md`, `docs\proof-acceptance.md` |
+| New application files | Next.js shell, FastAPI local fixture API, test/setup scripts, and this inventory | `frontend\`, `backend\`, `scripts\`, `docs\` |
+
+`Operation One` is a product-catalog placeholder only. The supplied materials contain no Operation One definition or implementation, and this consolidation does not relabel the `operations` advisor as that product.
+
+## Excluded
+
+- Source A `original_handoff_v1` implementation, agent/example/test copies, duplicate READMEs and duplicate role descriptions: the later v4 implementation is retained; unique technical acceptance requirements are preserved separately above.
+- Source A `make_specs.py`: its hard-coded generator writes reduced agent profiles over the detailed retained profiles, so it is intentionally not carried forward.
+- Source A `START_HERE.md`, `PHASE_2_README.md`, V3/V4 integration handoffs, pilot README copies, package checksum files, CSV acceptance register, and unrelated quotation/review narrative: redundant, historical, or not application resources.
+- Source A prebuilt `evidence\demo\` HTML/JSON, browser/test result text, generated governance review variants, Spanish sector report exports, sector inputs not required by retained tests, and other captured outputs: generated evidence not required to run the retained application/tests.
+- Source B README, checksum file, pre-generated `evidence\` reports, and other saved run/export outputs: explanatory or generated artifacts; reusable source generators and tests are retained.
+- No complete archive was copied. Neither source supplied a Next.js frontend, FastAPI app, package manifest, database migration, or Operation One product definition; those boundaries are not implied by the retained files.

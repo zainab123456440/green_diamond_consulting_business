@@ -1,0 +1,905 @@
+{
+  "language": "en",
+  "industry": "hospitality",
+  "tenant_id": "fictional-hospitality",
+  "as_of": "2026-12-26",
+  "mode": "deterministic_sector_fixture_only",
+  "model_calls": 0,
+  "actual_live_outcomes": 0,
+  "roles": [
+    {
+      "advisor": "Victoria",
+      "role_id": "leadership",
+      "health": "review",
+      "status": "ready_for_review",
+      "metrics": {
+        "growth_requested": true,
+        "goal_revenue_cents": 11200000
+      },
+      "evidence": [
+        {
+          "id": "S1",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S1"
+        }
+      ],
+      "gaps": [],
+      "owner": "CEO",
+      "deadline": "2027-01-02",
+      "priority": "P1",
+      "dependencies": [
+        "finance",
+        "operations",
+        "hr",
+        "compliance"
+      ],
+      "recommendation": "Review growth decision; record evidence and approval only",
+      "metric": "growth_requested",
+      "baseline": true,
+      "target": false,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "CEO",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "CEO",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "CEO",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "CEO",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "leadership",
+        "metric_key": "execution_pct",
+        "label": "Milestones on time",
+        "industry_measure": "operational action milestones",
+        "target_pct": "90.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "83.33",
+        "evidence": {
+          "id": "AGG1",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG1",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "68e462194d8aa64977a166555e68b668e136cef55249d43e29e01f6c834cb3b9"
+        },
+        "gaps": [],
+        "status": "risk",
+        "numerator": 10,
+        "denominator": 12
+      },
+      "sector_recommendation": "Prioritize verified delivery before adding commitments.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "CEO",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "CEO",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "CEO",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "CEO",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Gabriel",
+      "role_id": "finance",
+      "health": "review",
+      "status": "ready_for_review",
+      "metrics": {
+        "revenue_cents": 9000000,
+        "direct_cost_cents": 6000000,
+        "overhead_cents": 2000000,
+        "cash_cents": 2400000,
+        "monthly_net_outflow_cents": 800000,
+        "fixed_cost_cents": 2500000,
+        "contribution_margin_bps": 4000,
+        "gross_profit_cents": 3000000,
+        "gross_margin_pct": "33.33",
+        "operating_profit_cents": 1000000,
+        "operating_margin_pct": "11.11",
+        "cash_runway_months": "3.00",
+        "break_even_revenue_cents": "6250000.00"
+      },
+      "evidence": [
+        {
+          "id": "S2",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S2"
+        },
+        {
+          "id": "REC1",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/REC1"
+        }
+      ],
+      "gaps": [],
+      "owner": "Finance Lead",
+      "deadline": "2027-01-02",
+      "priority": "P2",
+      "dependencies": [],
+      "recommendation": "Reconcile bank/ledger and 13-week cash plan before expansion",
+      "metric": "cash_runway_months",
+      "baseline": "3.00",
+      "target": "3.00",
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Finance Lead",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Finance Lead",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Finance Lead",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Finance Lead",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "finance",
+        "metric_key": "collection_pct",
+        "label": "Collected / invoiced",
+        "industry_measure": "invoiced catering and account collections",
+        "target_pct": "95.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "98.00",
+        "evidence": {
+          "id": "AGG2",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG2",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "b5989d55200d6d2c08d68d5660c42f69286417b637cac880431a238e688b8beb"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 14700000,
+        "denominator": 15000000
+      },
+      "sector_recommendation": "Reconcile collections, invoices and profit with Finance before expanding.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Finance Lead",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Finance Lead",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Finance Lead",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Finance Lead",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Daniel",
+      "role_id": "operations",
+      "health": "risk",
+      "status": "ready_for_review",
+      "metrics": {
+        "backlog": 9,
+        "backlog_target": 4,
+        "cycle_days": 7,
+        "cycle_target_days": 3
+      },
+      "evidence": [
+        {
+          "id": "S3",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S3"
+        }
+      ],
+      "gaps": [],
+      "owner": "Operations Director",
+      "deadline": "2027-01-02",
+      "priority": "P1",
+      "dependencies": [
+        "hr"
+      ],
+      "recommendation": "Assign owners, backup and dated bottleneck recovery",
+      "metric": "backlog",
+      "baseline": 9,
+      "target": 4,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Operations Director",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Operations Director",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Operations Director",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Operations Director",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "operations",
+        "metric_key": "delivery_pct",
+        "label": "On-time delivery",
+        "industry_measure": "service orders due",
+        "target_pct": "90.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "97.00",
+        "evidence": {
+          "id": "AGG3",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG3",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "0c4fa12ed2948b994913618d29f6b67bede3477820f602609a4b26c01d9cec93"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 97,
+        "denominator": 100
+      },
+      "sector_recommendation": "Assign one recovery owner and deadline for late units.",
+      "sector_outcome": {
+        "status": "verified_synthetic_receipt_only",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": "95.00",
+        "fixture_target_met": true,
+        "fixture_delta_percentage_points": "-2.00",
+        "fixture_improved": false,
+        "evidence": {
+          "id": "OUT1",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/OUT1",
+          "period_start": "2026-11-25",
+          "period_end": "2026-12-24",
+          "sha256": "043f00ce248019007d281e4a5a8153a3e87a119a4cba1f12f96b6bb75117064c"
+        }
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Operations Director",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Operations Director",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Operations Director",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Operations Director",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Lucía",
+      "role_id": "marketing",
+      "health": "review",
+      "status": "ready_for_review",
+      "metrics": {
+        "qualified_leads": 25,
+        "won_clients": 5,
+        "spend_cents": 120000,
+        "attributed_gross_profit_cents": 300000,
+        "growth_requested": true,
+        "close_rate_pct": "20.00",
+        "cac_cents": "24000.00",
+        "attributed_roi_pct": "150.00"
+      },
+      "evidence": [
+        {
+          "id": "S4",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S4"
+        }
+      ],
+      "gaps": [],
+      "owner": "Growth Lead",
+      "deadline": "2027-01-02",
+      "priority": "P2",
+      "dependencies": [
+        "finance",
+        "operations",
+        "compliance"
+      ],
+      "recommendation": "Validate acquisition economics and draft approved follow-up plan",
+      "metric": "close_rate_pct",
+      "baseline": "20.00",
+      "target": null,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Growth Lead",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Growth Lead",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Growth Lead",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Growth Lead",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "marketing",
+        "metric_key": "conversion_pct",
+        "label": "Qualified conversion",
+        "industry_measure": "qualified event inquiries",
+        "target_pct": "20.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "30.00",
+        "evidence": {
+          "id": "AGG4",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG4",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "95811fb269730ebb1ea497b15feabf4357c0a489464b42d5955a4613a19ed4be"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 12,
+        "denominator": 40
+      },
+      "sector_recommendation": "Review qualified conversion and attributable cost; do not commit spending.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Growth Lead",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Growth Lead",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Growth Lead",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Growth Lead",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Adriana",
+      "role_id": "hr",
+      "health": "review",
+      "status": "ready_for_review",
+      "metrics": {
+        "capacity_hours": 260,
+        "required_hours": 250,
+        "capacity_gap_hours": -10
+      },
+      "evidence": [
+        {
+          "id": "S5",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S5"
+        }
+      ],
+      "gaps": [],
+      "owner": "HR Lead",
+      "deadline": "2027-01-02",
+      "priority": "P2",
+      "dependencies": [],
+      "recommendation": "Review permitted aggregate capacity; route hiring decisions to human",
+      "metric": "capacity_gap_hours",
+      "baseline": -10,
+      "target": 0,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "HR Lead",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "HR Lead",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "HR Lead",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "HR Lead",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "hr",
+        "metric_key": "coverage_pct",
+        "label": "Critical coverage",
+        "industry_measure": "critical service shifts",
+        "target_pct": "100.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "100.00",
+        "evidence": {
+          "id": "AGG5",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG5",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "10518676784934a6cf172ccef314cff01a4bdc985909d5f164ce552f78903c3a"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 20,
+        "denominator": 20
+      },
+      "sector_recommendation": "Close aggregate critical coverage gaps; humans approve staffing.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "HR Lead",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "HR Lead",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "HR Lead",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "HR Lead",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Emilia",
+      "role_id": "customer",
+      "health": "risk",
+      "status": "ready_for_review",
+      "metrics": {
+        "open_complaints": 2,
+        "response_hours": 18,
+        "response_target_hours": 24
+      },
+      "evidence": [
+        {
+          "id": "S6",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S6"
+        }
+      ],
+      "gaps": [],
+      "owner": "Client Success Lead",
+      "deadline": "2027-01-02",
+      "priority": "P1",
+      "dependencies": [
+        "operations"
+      ],
+      "recommendation": "Assign service recovery and confirm customer acceptance",
+      "metric": "response_hours",
+      "baseline": 18,
+      "target": 24,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Client Success Lead",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Client Success Lead",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Client Success Lead",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Client Success Lead",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "customer",
+        "metric_key": "service_pct",
+        "label": "Timely issue resolution",
+        "industry_measure": "guest concerns",
+        "target_pct": "90.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "90.00",
+        "evidence": {
+          "id": "AGG6",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG6",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "12dc085d2b9a231399c2e57f58f058457b0004f9f5c81740f8f321cd227ffe14"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 18,
+        "denominator": 20
+      },
+      "sector_recommendation": "Review overdue issues and confirm verified resolution.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Client Success Lead",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Client Success Lead",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Client Success Lead",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Client Success Lead",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    },
+    {
+      "advisor": "Sebastián",
+      "role_id": "compliance",
+      "health": "risk",
+      "status": "ready_for_review",
+      "metrics": {
+        "review_due": "2026-12-29",
+        "evidence_complete": false
+      },
+      "evidence": [
+        {
+          "id": "S7",
+          "date": "2026-12-25",
+          "locator": "fixture://fictional-hospitality/S7"
+        }
+      ],
+      "gaps": [],
+      "owner": "Independent Compliance Reviewer",
+      "deadline": "2026-12-28",
+      "priority": "P0",
+      "dependencies": [],
+      "recommendation": "Confirm current evidence with qualified reviewer; no legal determination",
+      "metric": "evidence_complete",
+      "baseline": false,
+      "target": true,
+      "outcome_actual": null,
+      "outcome_status": "not_verified",
+      "milestones": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Independent Compliance Reviewer",
+          "phase": "diagnose",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Independent Compliance Reviewer",
+          "phase": "implement",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Independent Compliance Reviewer",
+          "phase": "measure",
+          "status": "proposed_not_executed"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Independent Compliance Reviewer",
+          "phase": "verify",
+          "status": "proposed_not_executed"
+        }
+      ],
+      "approval_status": "pending_human_review",
+      "sector_metric": {
+        "role_id": "compliance",
+        "metric_key": "review_pct",
+        "label": "Independent review coverage",
+        "industry_measure": "required safety/process reviews",
+        "target_pct": "100.00",
+        "target_basis": "proposed_fixture_threshold_not_approved",
+        "value_pct": "100.00",
+        "evidence": {
+          "id": "AGG7",
+          "date": "2026-11-27",
+          "locator": "fixture://fictional-hospitality/AGG7",
+          "period_start": "2026-10-26",
+          "period_end": "2026-11-24",
+          "sha256": "2b93c3d337613f978bdd1db6e52703d8acb639319eb69833620af50cf7f1561f"
+        },
+        "gaps": [],
+        "status": "fixture_target_met",
+        "numerator": 10,
+        "denominator": 10
+      },
+      "sector_recommendation": "Hold unreviewed regulated releases and obtain independent approval.",
+      "sector_outcome": {
+        "status": "not_verified",
+        "actual_live_outcome": null,
+        "fixture_measured_pct": null,
+        "fixture_target_met": null
+      },
+      "source_scope": "synthetic_only; role-specific aggregate, baseline and receipt",
+      "sector_plan": [
+        {
+          "day": 7,
+          "due": "2027-01-02",
+          "owner": "Independent Compliance Reviewer",
+          "status": "proposed",
+          "action": "Confirm source and root cause"
+        },
+        {
+          "day": 30,
+          "due": "2027-01-25",
+          "owner": "Independent Compliance Reviewer",
+          "status": "proposed",
+          "action": "Implement human-approved corrective step"
+        },
+        {
+          "day": 60,
+          "due": "2027-02-24",
+          "owner": "Independent Compliance Reviewer",
+          "status": "proposed",
+          "action": "Measure next same-scope period"
+        },
+        {
+          "day": 90,
+          "due": "2027-03-26",
+          "owner": "Independent Compliance Reviewer",
+          "status": "proposed",
+          "action": "Independent outcome review"
+        }
+      ]
+    }
+  ],
+  "conflict": true,
+  "blockers": [
+    "compliance",
+    "operations"
+  ],
+  "budget_hold": true,
+  "reconciled": true,
+  "action_allowed": false,
+  "decision": "HOLD expansion; human review required",
+  "verified_synthetic_outcomes": 1,
+  "priority_order": [
+    "compliance",
+    "customer",
+    "leadership",
+    "operations",
+    "finance",
+    "hr",
+    "marketing"
+  ]
+}

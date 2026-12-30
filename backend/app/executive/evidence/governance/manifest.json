@@ -1,0 +1,78 @@
+{
+  "classification": "synthetic_only",
+  "schema": 1,
+  "snapshots": {
+    "home_care": {
+      "current": {
+        "file": "home_care_current.json",
+        "sha256": "5e888e20eee2227cf75de27082cc64f0975e5cf587fbe79efa89a7b5f2cb7060",
+        "bytes": 7819,
+        "snapshot_date": "2026-12-26",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      },
+      "previous": {
+        "file": "home_care_previous.json",
+        "sha256": "117e9934a3379690a82685fbbb4ff62bfc5d7944e9c83533f795d2a296945879",
+        "bytes": 4755,
+        "snapshot_date": "2026-12-19",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      }
+    },
+    "construction": {
+      "current": {
+        "file": "construction_current.json",
+        "sha256": "167978cc7765bab8e4d2fa9521683ddeb51481736ebefd9ecc38a98d2f0c9a35",
+        "bytes": 7881,
+        "snapshot_date": "2026-12-26",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      },
+      "previous": {
+        "file": "construction_previous.json",
+        "sha256": "e4de640e7c80f268b06ee5b190f8df48d3149839271044d445fa65afb216098b",
+        "bytes": 4800,
+        "snapshot_date": "2026-12-19",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      }
+    },
+    "hospitality": {
+      "current": {
+        "file": "hospitality_current.json",
+        "sha256": "ff00e6a224b2fa843a70f3e470dc2a085d8ac61553f76e82aad376a724542558",
+        "bytes": 7867,
+        "snapshot_date": "2026-12-26",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      },
+      "previous": {
+        "file": "hospitality_previous.json",
+        "sha256": "2f0cd256a896a83f6c369eb1419c91fdde4de96fc7b1fc3edd6650fee26265a9",
+        "bytes": 4786,
+        "snapshot_date": "2026-12-19",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      }
+    },
+    "consulting": {
+      "current": {
+        "file": "consulting_current.json",
+        "sha256": "c6383eacbfe3cf916e1038ab195b59ed0d15e54f9e53c21639afa5f58fe442b2",
+        "bytes": 7832,
+        "snapshot_date": "2026-12-26",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      },
+      "previous": {
+        "file": "consulting_previous.json",
+        "sha256": "5c37881753e12dc7e0e80ebe3f9cea95bc0417bebe591f7b195c0e2b157fcbac",
+        "bytes": 4764,
+        "snapshot_date": "2026-12-19",
+        "source_owner": "fixture-source-owner",
+        "data_mode": "synthetic"
+      }
+    }
+  }
+}

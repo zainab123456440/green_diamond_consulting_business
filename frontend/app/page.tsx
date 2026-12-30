@@ -5,8 +5,15 @@ import { useEffect, useState } from "react";
 type Product = {
   id: string;
   name: string;
-  status: "available" | "placeholder";
+  status: "available" | "catalog";
   description: string;
+};
+
+type Agent = {
+  id: string;
+  name: string;
+  role_focus: string;
+  boundaries: string;
 };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -15,7 +22,11 @@ export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [catalogError, setCatalogError] = useState("");
   const [busy, setBusy] = useState("");
-  const [result, setResult] = useState<{ product: string; value: unknown } | null>(null);
+  const [result, setResult] = useState<{
+    product: string;
+    value: unknown;
+    agents?: Agent[];
+  } | null>(null);
   const [actionError, setActionError] = useState("");
 
   useEffect(() => {
@@ -35,7 +46,11 @@ export default function Home() {
     setActionError("");
     setResult(null);
     try {
-      const response = await fetch(`${API_BASE}/api/products/${productId}/demo`, { method: "POST" });
+      const isOperationOne = productId === "operation-one";
+      const endpoint = isOperationOne
+        ? `${API_BASE}/api/products/operation-one/agents`
+        : `${API_BASE}/api/products/${productId}/demo`;
+      const response = await fetch(endpoint, isOperationOne ? undefined : { method: "POST" });
       const body: unknown = await response.json();
       if (!response.ok) {
         const detail =
@@ -44,7 +59,32 @@ export default function Home() {
             : `Demo request failed (${response.status}).`;
         throw new Error(detail);
       }
-      setResult({ product: productId, value: body });
+      if (isOperationOne) {
+        if (
+          typeof body !== "object" ||
+          body === null ||
+          !("agents" in body) ||
+          !Array.isArray(body.agents) ||
+          !body.agents.every(
+            (agent): agent is Agent =>
+              typeof agent === "object" &&
+              agent !== null &&
+              "id" in agent &&
+              typeof agent.id === "string" &&
+              "name" in agent &&
+              typeof agent.name === "string" &&
+              "role_focus" in agent &&
+              typeof agent.role_focus === "string" &&
+              "boundaries" in agent &&
+              typeof agent.boundaries === "string",
+          )
+        ) {
+          throw new Error("Operation One returned an invalid role catalog.");
+        }
+        setResult({ product: productId, value: body, agents: body.agents });
+      } else {
+        setResult({ product: productId, value: body });
+      }
     } catch (error) {
       setActionError(error instanceof Error ? error.message : "Demo request failed.");
     } finally {
@@ -60,8 +100,8 @@ export default function Home() {
           <p className="eyebrow">GREEN DIAMOND</p>
           <h1>One workspace. Clear human review.</h1>
           <p className="lede">
-            Explore the supplied Marketing and Executive pilots. Operation One remains a placeholder
-            until its source definition is available.
+            Explore the supplied Marketing and Executive pilots and the Operation One all-operations
+            role overview. Operation One currently exposes role definitions only.
           </p>
         </div>
       </header>
@@ -87,28 +127,26 @@ export default function Home() {
               <article className={`product-card ${product.status}`} key={product.id}>
                 <div className="card-topline">
                   <span className="product-icon" aria-hidden="true">
-                    {product.id === "marketing" ? "M" : product.id === "executive" ? "E" : "—"}
+                    {product.id === "marketing" ? "M" : product.id === "executive" ? "E" : "O"}
                   </span>
-                  <span className={`status ${product.status}`}>
-                    {product.status === "placeholder" ? "Placeholder" : "Pilot available"}
+                  <span className={`status ${product.status === "catalog" ? "placeholder" : product.status}`}>
+                    {product.status === "catalog" ? "Role catalog" : "Pilot available"}
                   </span>
                 </div>
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
-                {product.status === "placeholder" ? (
-                  <p className="placeholder-note">
-                    No features are claimed or enabled for this product yet.
-                  </p>
-                ) : (
-                  <button
-                    className="button"
-                    type="button"
-                    disabled={busy !== ""}
-                    onClick={() => runDemo(product.id)}
-                  >
-                    {busy === product.id ? "Preparing sample…" : "View synthetic sample"}
-                  </button>
-                )}
+                <button
+                  className="button"
+                  type="button"
+                  disabled={busy !== ""}
+                  onClick={() => runDemo(product.id)}
+                >
+                  {busy === product.id
+                    ? "Loading overview…"
+                    : product.status === "catalog"
+                      ? "Explore five roles"
+                      : "View synthetic sample"}
+                </button>
               </article>
             ))}
           </div>
@@ -126,10 +164,27 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">SAMPLE OUTPUT</p>
-              <h2>{products.find((item) => item.id === result.product)?.name} review</h2>
+              <h2>
+                {products.find((item) => item.id === result.product)?.name}
+                {result.agents ? " agent overview" : " review"}
+              </h2>
             </div>
-            <span className="mode-label">NO ACTIONS AUTHORIZED</span>
+            <span className="mode-label">
+              {result.agents ? "ROLE DEFINITIONS ONLY" : "NO ACTIONS AUTHORIZED"}
+            </span>
           </div>
+          {result.agents && (
+            <div className="agent-grid">
+              {result.agents.map((agent) => (
+                <article className="agent-card" key={agent.id}>
+                  <p className="eyebrow">OPERATION ONE ROLE</p>
+                  <h3>{agent.name}</h3>
+                  <p>{agent.role_focus}</p>
+                  <p className="agent-boundary">{agent.boundaries}</p>
+                </article>
+              ))}
+            </div>
+          )}
           <pre>{JSON.stringify(result.value, null, 2)}</pre>
         </section>
       )}

@@ -1,6 +1,6 @@
 # Green Diamond
 
-Unified application shell for the supplied Marketing and Executive offline pilots. **Operation One is intentionally a placeholder** until its definition and source materials are supplied; it is not mapped to the Operations & Systems advisor.
+Unified application shell for the supplied Marketing and Executive offline pilots, plus an **Operation One role catalog** for five operations roles. Operation One exposes role definitions only; no workflows are enabled, and it is not mapped to the Executive Operations & Systems advisor.
 
 ## Local setup
 

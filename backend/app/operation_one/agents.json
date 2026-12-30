@@ -1,0 +1,32 @@
+[
+  {
+    "id": "executive-assistant",
+    "name": "Executive Assistant",
+    "role_focus": "Administrative coordination and executive follow-through across operational areas.",
+    "boundaries": "No calendar, email, messaging, or task-system integrations are enabled."
+  },
+  {
+    "id": "operations-manager",
+    "name": "Operations Manager",
+    "role_focus": "Operational processes, coordination, and delivery oversight.",
+    "boundaries": "No workflow changes, scheduling, or external operational actions are enabled."
+  },
+  {
+    "id": "hr",
+    "name": "HR",
+    "role_focus": "People operations and workforce administration.",
+    "boundaries": "No HR connector or individual hiring, performance, or employment decision is enabled."
+  },
+  {
+    "id": "finance-operations",
+    "name": "Finance Operations",
+    "role_focus": "Finance operations and business financial process oversight.",
+    "boundaries": "No finance connector, banking access, payment, or transaction is enabled."
+  },
+  {
+    "id": "quality-documentation",
+    "name": "Quality/Documentation",
+    "role_focus": "Quality practices, document organization, and records stewardship.",
+    "boundaries": "No document-system integration, record mutation, or compliance certification is enabled."
+  }
+]

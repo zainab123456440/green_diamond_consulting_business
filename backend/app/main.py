@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import products
 from .executive import runner as executive_runner
+from .operation_one.catalog import get_agent_catalog
 from .workforce import runner as workforce_runner
 
 app = FastAPI(title="Green Diamond API", version="0.1.0")
@@ -26,15 +27,20 @@ def list_products():
     return list(products.PRODUCTS)
 
 
+@app.get("/api/products/operation-one/agents")
+def list_operation_one_agents():
+    return get_agent_catalog()
+
+
 @app.post("/api/products/{product_id}/demo")
 def run_product_demo(product_id: str):
     product = next((item for item in products.PRODUCTS if item["id"] == product_id), None)
     if product is None:
         raise HTTPException(status_code=404, detail="Unknown product.")
-    if product["status"] == "placeholder":
+    if product_id == "operation-one":
         raise HTTPException(
             status_code=409,
-            detail="Operation One is a placeholder until its product definition and source are provided.",
+            detail="Operation One currently provides role definitions only; no workflows are enabled.",
         )
 
     if product_id == "marketing":

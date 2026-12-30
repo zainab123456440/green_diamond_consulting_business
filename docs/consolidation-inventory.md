@@ -11,9 +11,10 @@ Both source folders were accessible during inspection. The original source folde
 | Source A root and `original_handoff_v1` | `Membership_Access_Tiers_NO_PRICES.md` and `DEVELOPER_REQUIREMENTS.md` | `docs\product-entitlements.md` and `docs\executive-acceptance.md`; preserve unpriced entitlement scope and technical acceptance gates |
 | `Green_Diamond_AI_Workforce_Developer_Proof_Handoff_v1 (2)` | `runner.py`, `verify_offline.py`, `owner_brief.py`, `dashboard_export.py`, all nine agent definitions, both knowledge files, both examples, and all three tests | `backend\app\workforce\`; preserves the separate nine-role workflow, prompts, claim controls and outputs |
 | Same Source B | `ROLE_ACCEPTANCE.md`, `docs\COST_CONTROL_REQUIREMENTS.md`, `docs\PROOF_ACCEPTANCE.md` | `docs\workforce-role-acceptance.md`, `docs\cost-control-requirements.md`, `docs\proof-acceptance.md` |
+| User-directed addition | Five Operation One role titles, high-level role focus and boundaries | `backend\app\operation_one\agents.json`; definitions-only API and frontend overview |
 | New application files | Next.js shell, FastAPI local fixture API, test/setup scripts, and this inventory | `frontend\`, `backend\`, `scripts\`, `docs\` |
 
-`Operation One` is a product-catalog placeholder only. The supplied materials contain no Operation One definition or implementation, and this consolidation does not relabel the `operations` advisor as that product.
+The supplied archives did not define Operation One. The application now includes a newly added, definitions-only catalog for the five user-requested role titles; this is a role overview, not an archived implementation or enabled workflow. It does not relabel the Executive `operations` advisor as Operation One. Kajabi plan mappings remain out of scope.
 
 ## Excluded
 

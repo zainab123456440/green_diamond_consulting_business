@@ -33,7 +33,7 @@ h1 { max-width: 760px; margin-bottom: 12px; font-size: clamp(2rem, 5vw, 3.35rem)
 .mode-label { background: #e6f3df; color: #355d32; white-space: nowrap; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .product-card { min-height: 258px; display: flex; flex-direction: column; align-items: start; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 13px; box-shadow: 0 8px 22px #193a2a0a; }
-.product-card.placeholder { border-top-color: #9aa8a0; background: #fafcf9; }
+.product-card.catalog { border-top-color: #607c69; }
 .card-topline { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
 .product-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px; background: #eaf5e9; color: var(--green); font-size: 1.15rem; font-weight: 800; }
 .status.available { background: #edf6e9; color: #386e38; }
@@ -44,7 +44,11 @@ h1 { max-width: 760px; margin-bottom: 12px; font-size: clamp(2rem, 5vw, 3.35rem)
 .button:hover:not(:disabled) { background: var(--green); }
 .button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 .button:disabled { cursor: wait; opacity: .65; }
-.placeholder-note { margin: auto 0 0; padding: 10px 12px; border-left: 3px solid #aeb8b0; background: #f2f5f2; font-size: .9rem; }
+.agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.agent-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfdfb; }
+.agent-card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+.agent-card > p:not(.eyebrow) { margin-bottom: 10px; color: var(--muted); line-height: 1.5; }
+.agent-card .agent-boundary { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .88rem; }
 .guardrail { margin: 24px 0; padding: 16px 18px; border: 1px solid #e8d995; border-radius: 10px; background: #fff9dc; color: #5e5427; line-height: 1.5; }
 .notice { padding: 16px; border-radius: 10px; background: var(--paper); color: var(--muted); }
 .notice.error { border: 1px solid #e9bdb8; background: #fff4f2; color: #842d25; }

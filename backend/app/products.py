@@ -14,7 +14,7 @@ PRODUCTS = (
     {
         "id": "operation-one",
         "name": "Operation One",
-        "status": "placeholder",
-        "description": "Awaiting the product definition and source materials.",
+        "status": "catalog",
+        "description": "Five-role all-operations overview; role definitions only, with no enabled workflows or integrations.",
     },
 )

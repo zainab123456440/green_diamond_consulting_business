@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Green Diamond",
-  description: "Marketing and Executive review pilots with an Operation One placeholder.",
+  description: "Marketing and Executive review pilots plus the Operation One role catalog.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

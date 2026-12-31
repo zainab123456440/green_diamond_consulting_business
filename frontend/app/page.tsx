@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import ProductCatalog from "../components/product-catalog";
 
 export default function Home() {
@@ -29,7 +27,6 @@ export default function Home() {
         <strong>No production connections.</strong> Current product modules do not enable live AI,
         publishing, integrations, or autonomous workflows.
       </aside>
-      <Link className="text-link" href="/entitlements">View shared tier catalog (unconfigured)</Link>
     </main>
   );
 }

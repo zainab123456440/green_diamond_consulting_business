@@ -66,6 +66,30 @@ def get_agent_catalog():
             raise ValueError(f"Operation One agent configuration is invalid: {agent['id']}.")
         configured_agents.append(config)
 
+    from .workflows import ROLE_WORKFLOWS
+
+    agents_with_workflows = []
+    for agent in configured_agents:
+        workflow = ROLE_WORKFLOWS.get(agent["id"])
+        if workflow is None:
+            raise ValueError(f"Operation One workflow is unavailable: {agent['id']}.")
+        input_fields = []
+        for field in workflow["input_fields"]:
+            configured_field = dict(field)
+            if configured_field["name"] == "task_type":
+                configured_field["options"] = workflow["task_types"]
+            input_fields.append(configured_field)
+        agents_with_workflows.append({
+            **agent,
+            "workflow": {
+                "task_types": workflow["task_types"],
+                "input_fields": input_fields,
+                "input_contract": workflow["input_contract"],
+                "output_contract": workflow["output_contract"],
+                "admin_only": workflow.get("admin_only", False),
+            },
+        })
+
     draft_runtime_enabled = bool(
         os.getenv("OPENAI_API_KEY", "").strip()
         and (os.getenv("OPENAI_MODEL_ROUTINE", "gpt-6-luna").strip())
@@ -74,12 +98,12 @@ def get_agent_catalog():
     return {
         "product": "operation-one",
         "overview": "All-operations role catalog",
-        "mode": "role_definitions_only",
+        "mode": "advisory_draft_workflows",
         "draft_runtime_enabled": draft_runtime_enabled,
         "execution_enabled": False,
         "live_ai_enabled": draft_runtime_enabled,
         "data_sources": [],
         "external_actions_enabled": False,
         "approval_required": True,
-        "agents": configured_agents,
+        "agents": agents_with_workflows,
     }

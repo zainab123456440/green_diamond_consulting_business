@@ -75,3 +75,32 @@ class OperationTaskCreate(StrictRequest):
 class AgentExecutionRequest(StrictRequest):
     complexity: Literal["routine", "complex"] = "routine"
     input: dict[str, Any]
+
+
+OperationOneTaskType = Literal[
+    "meeting-preparation",
+    "agenda",
+    "follow-up",
+    "process-plan",
+    "workflow-checklist",
+    "risk-review",
+    "role-checklist",
+    "onboarding-plan",
+    "training-plan",
+    "budget-review",
+    "cashflow-review",
+    "expense-reconciliation",
+    "sop-draft",
+    "document-audit",
+    "change-log",
+]
+
+
+class OperationOneWorkflowRequest(StrictRequest):
+    task_type: OperationOneTaskType
+    complexity: Literal["routine", "complex"] = "routine"
+    input: dict[str, Any]
+
+
+class OperationOneDraftEdit(StrictRequest):
+    draft_output: dict[str, Any]

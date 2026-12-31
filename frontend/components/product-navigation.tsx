@@ -8,9 +8,11 @@ import { PRODUCTS } from "../lib/contracts";
 export default function ProductNavigation({
   email,
   onSignOut,
+  previewMode = false,
 }: {
   email: string;
   onSignOut: () => Promise<void>;
+  previewMode?: boolean;
 }) {
   const pathname = usePathname();
   const insideProduct = PRODUCTS.some(
@@ -27,13 +29,14 @@ export default function ProductNavigation({
           {PRODUCTS.map((product) => (
             <Link href={`/${product.id}`} key={product.id}>{product.name}</Link>
           ))}
-          <Link href="/entitlements">Tiers · unconfigured</Link>
         </div>
       )}
-      <div className="account-controls">
-        <span>{email}</span>
-        <button className="nav-signout" onClick={onSignOut} type="button">Sign out</button>
-      </div>
+      {!previewMode && (
+        <div className="account-controls">
+          <span>{email}</span>
+          <button className="nav-signout" onClick={onSignOut} type="button">Sign out</button>
+        </div>
+      )}
     </nav>
   );
 }

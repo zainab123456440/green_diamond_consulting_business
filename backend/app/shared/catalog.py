@@ -17,7 +17,7 @@ PRODUCTS: tuple[Product, ...] = (
         "id": "operation-one",
         "name": "Operation One",
         "status": "catalog",
-        "description": "Five-role all-operations overview; role definitions only, with no enabled workflows or integrations.",
+        "description": "Five role-specific advisory workflows that generate reviewable drafts; no external actions or integrations.",
     },
 )
 

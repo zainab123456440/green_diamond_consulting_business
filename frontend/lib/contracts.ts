@@ -16,13 +16,20 @@ export const PRODUCTS = [
     name: "Operation One",
     status: "catalog",
     description:
-      "Five-role all-operations overview; role definitions only, with no enabled workflows or integrations.",
+      "Five role-specific advisory workflows that generate reviewable drafts; no external actions or integrations.",
   },
 ] as const;
 
 export type ProductId = (typeof PRODUCTS)[number]["id"];
 export type Product = (typeof PRODUCTS)[number];
-export type TierId = "essential" | "growth" | "enterprise";
+
+export const TIERS = [
+  { id: "essential", name: "Essential" },
+  { id: "growth", name: "Growth" },
+  { id: "enterprise", name: "Enterprise" },
+] as const;
+
+export type TierId = (typeof TIERS)[number]["id"];
 
 export type EntitlementDefinition = {
   id: string;
@@ -59,12 +66,26 @@ export type OperationAgent = {
   approval_required: true;
   can_execute: false;
   execution_mode: "not_configured";
+  workflow: {
+    task_types: Array<{ id: string; label: string }>;
+    input_fields: Array<{
+      name: string;
+      label: string;
+      type: "text" | "textarea" | "select" | "checkbox";
+      max_length?: number;
+      help?: string;
+      options?: Array<{ id: string; label: string }>;
+    }>;
+    input_contract: Record<string, unknown>;
+    output_contract: Record<string, unknown>;
+    admin_only: boolean;
+  };
 };
 
 export type OperationAgentCatalog = {
   product: "operation-one";
   overview: string;
-  mode: "role_definitions_only";
+  mode: "advisory_draft_workflows";
   draft_runtime_enabled: boolean;
   execution_enabled: false;
   live_ai_enabled: boolean;
@@ -72,4 +93,27 @@ export type OperationAgentCatalog = {
   external_actions_enabled: false;
   approval_required: true;
   agents: OperationAgent[];
+};
+
+export type Organization = {
+  id: string;
+  name: string;
+  role: "owner" | "admin" | "member";
+};
+
+export type OperationTask = {
+  id: string;
+  organization_id: string;
+  agent_role_id: OperationAgent["id"];
+  title: string;
+  task_type: string | null;
+  complexity: "routine" | "complex" | null;
+  model: string | null;
+  draft_output: Record<string, unknown> | null;
+  status: "draft" | "pending_approval" | "approved" | "cancelled";
+  created_by: string;
+  approved_by: string | null;
+  approved_at: string | null;
+  created_at: string;
+  updated_at: string;
 };

@@ -21,13 +21,28 @@ def list_entitlements():
 
 @router.get("/organizations")
 def list_organizations(
+    caller: AuthenticatedUser = Depends(get_authenticated_user),
     database: SupabaseRestClient = Depends(get_supabase_rest_client),
 ):
-    return database.request(
+    organizations = database.request(
         "GET",
         "organizations",
         params={"select": "id,name,created_at,updated_at", "order": "created_at.asc"},
     )
+    memberships = database.request(
+        "GET",
+        "organization_memberships",
+        params={
+            "select": "organization_id,role",
+            "user_id": f"eq.{caller.id}",
+        },
+    )
+    roles = {membership["organization_id"]: membership["role"] for membership in memberships}
+    return [
+        {**organization, "role": roles[organization["id"]]}
+        for organization in organizations
+        if organization["id"] in roles
+    ]
 
 
 @router.post("/organizations", status_code=status.HTTP_201_CREATED)

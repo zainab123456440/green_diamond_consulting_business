@@ -5,9 +5,14 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import ProductNavigation from "./product-navigation";
 import { AuthScreen } from "./auth-screens";
+import { isLocalPreviewEnabled } from "../lib/local-preview.mjs";
 
 type ClientSetup = { client: SupabaseClient | null; error: string };
 const AccessTokenContext = createContext<string | null>(null);
+const localPreviewEnabled = isLocalPreviewEnabled(
+  process.env.NODE_ENV,
+  process.env.NEXT_PUBLIC_ENABLE_LOCAL_PREVIEW,
+);
 
 export function useSupabaseAccessToken(): string | null {
   return useContext(AccessTokenContext);
@@ -47,12 +52,12 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState("");
-  const [loading, setLoading] = useState(Boolean(setup.client));
+  const [loading, setLoading] = useState(Boolean(setup.client) && !localPreviewEnabled);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!setup.client) return;
+    if (!setup.client || localPreviewEnabled) return;
 
     let active = true;
     const {
@@ -86,6 +91,15 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }, [setup.client]);
 
   useEffect(() => {
+    if (
+      localPreviewEnabled &&
+      ["/sign-up", "/forgot-password", "/reset-password"].includes(pathname)
+    ) {
+      router.replace("/");
+    }
+  }, [pathname, router]);
+
+  useEffect(() => {
     if (user && (pathname === "/sign-up" || pathname === "/forgot-password")) {
       router.replace("/");
     }
@@ -101,6 +115,22 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not sign out.");
     }
+  }
+
+  if (localPreviewEnabled) {
+    return (
+      <AccessTokenContext.Provider value={null}>
+        <aside className="local-preview-banner" role="status">
+          <strong>Local preview — authentication disabled.</strong>{" "}
+          This bypasses only the frontend login gate. Protected API routes still require a valid
+          Supabase sign-in and organization membership. To restore compulsory authentication, set
+          {" "}<code>NEXT_PUBLIC_ENABLE_LOCAL_PREVIEW=false</code>{" "}or remove the setting from
+          {" "}<code>frontend/.env.local</code>, then restart Next.js.
+        </aside>
+        <ProductNavigation email="" onSignOut={signOut} previewMode />
+        {children}
+      </AccessTokenContext.Provider>
+    );
   }
 
   if (loading) {

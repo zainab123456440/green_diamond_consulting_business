@@ -2,15 +2,15 @@
 
 ## What this adds
 
-`supabase/migrations/20261231030000_tenant_module_foundation.sql` creates:
+`supabase/migrations/20261231030000_tenant_module_foundation.sql` creates the shared tenant and product foundation. `supabase/migrations/20261231120000_operation_one_workflows.sql` adds the Operation One draft workflow persistence:
 
 - Organizations and user memberships. Creating an organization automatically makes its creator the owner; membership rows cannot be directly inserted or edited by regular API clients.
 - Nine shared product/tier metadata rows. All Kajabi offer IDs, prices, and quotas remain unset.
-- Minimal Marketing workspace records, Executive assessment/action records, and Operation One task/agent-run records. No unbounded inputs, personal details, financial transactions, prompts, or model outputs are persisted by these endpoints.
+- Minimal Marketing workspace records, Executive assessment/action records, and Operation One task/agent-run records.
 - Tenant-scoped RLS using the verified Supabase user ID and organization membership. HR and Finance Operations tasks and run records are visible only to organization owners/admins.
 - Draft and approval metadata. Owner/admin approval changes a record's status only; it does not trigger external actions.
 
-Operation One run creation records `status: not_configured` only. It does not invoke an LLM. The five agent prompts/contracts are catalog definitions and remain advisory-only.
+Operation One workflow runs persist only validated draft output and model/token usage metadata; raw inputs and prompts are not persisted. Workflow RPCs derive the actor from `auth.uid()`, verify membership and HR/Finance admin restrictions, and write task plus run atomically. Draft editing is limited to the creator or an owner/admin, and approval is still a status-only internal operation. The older `POST /tasks/{task_id}/agent-runs` route remains explicitly `not_configured`; use the role-specific draft routes below to generate a real draft when OpenAI is configured.
 
 ## Configure and apply
 
@@ -25,7 +25,7 @@ Operation One run creation records `status: not_configured` only. It does not in
 
    Review the migration against the target project's existing schema before applying it. No project ref, database password, or project credentials are stored here.
 4. Set `SUPABASE_URL` and the public anon/publishable key in `backend/.env`, based on `backend/.env.example`. The same project URL and public key are configured for the frontend in `frontend/.env.local`. Restart both services after configuring them.
-5. Create an email/password user in Supabase Auth, sign in through the frontend, then create an organization using the authenticated API.
+5. Create an email/password user in Supabase Auth, sign in through the frontend, then create an organization using the authenticated Operation One workspace UI or API.
 
 The API validates asymmetric Supabase JWTs (`ES256`, `RS256`, or `EdDSA`) against the project's published JWKS endpoint, checks the authenticated audience/issuer/role, and passes the original user bearer token to Supabase PostgREST with the public API key. RLS policies enforce row-level organization membership as defense in depth. No service-role key is used. The Supabase project must use a supported asymmetric JWT signing key; legacy shared-secret HS256 tokens are intentionally rejected.
 
@@ -41,14 +41,17 @@ The frontend exports `useSupabaseAccessToken()` from `frontend/components/auth-g
 - `GET/POST /api/products/executive/assessments/{assessment_id}/actions`
 - `POST /api/products/executive/assessments/{assessment_id}/actions/{action_id}/approve` (owner/admin)
 - `GET/POST /api/products/operation-one/tasks`
+- `POST /api/products/operation-one/agents/{agent_id}/drafts` (verified member; HR/Finance owner/admin only)
+- `POST /api/products/operation-one/tasks/{task_id}/regenerate` (draft creator or owner/admin)
+- `PATCH /api/products/operation-one/tasks/{task_id}/draft` (draft creator or owner/admin; output contract checked)
 - `POST /api/products/operation-one/tasks/{task_id}/approve` (owner/admin)
 - `POST /api/products/operation-one/tasks/{task_id}/agent-runs` (stores a not-configured record only)
 - `GET /api/products/operation-one/tasks/{task_id}/agent-runs`
 
-Membership IDs, creator IDs, approval IDs, statuses, and operation role IDs are derived or constrained by the API and database rather than trusted from arbitrary client payloads. HR/Finance role tasks are admin-only and accept title-only records; do not add sensitive context fields without a separate privacy/security design.
+Membership IDs, creator IDs, approval IDs, statuses, and operation role IDs are derived or constrained by the API and database rather than trusted from arbitrary client payloads. The Operation One UI includes role-specific forms, tenant selection/creation, task and approval lists, output editing, and draft regeneration. Original prompt inputs are not stored; regeneration asks the user to enter the source information again. Finance requires fictional aggregate amounts; HR is limited to generic role/onboarding/training material. The UI excludes those roles for non-admin members, and API/database checks enforce the restriction independently.
 
 ## Deployment status and limits
 
-This is a versioned schema/API foundation, not a provisioned production database. No Supabase project or credentials were supplied, so the migration has not been applied, live RLS behavior has not been exercised against Postgres, and no production deployment is claimed. API JWT behavior is locally tested with generated signing keys; the migration has static security-contract tests. Have a database owner review and apply the migration in a disposable/staging Supabase project first.
+This is a versioned schema/API foundation, not a provisioned production database. No Supabase project or credentials were supplied, so the migrations have not been applied, live RLS/RPC behavior has not been exercised against Postgres, and no production deployment is claimed. API JWT and workflow behavior can be locally tested with generated signing keys and mocked provider/database calls; that does not verify production Postgres policy execution. Have a database owner review and apply both migrations in a disposable/staging Supabase project first.
 
-The existing synthetic demo routes and product/tier catalogs are public; they contain only bundled synthetic data or configuration metadata. They are not tenant data. Before production launch, additionally complete project-level review, backups/restore testing, retention policy, invite/member-management design, monitoring, HTTPS deployment, rate limits, and any approved model-provider configuration. Do not enable an agent runtime or store HR/financial payloads without separate authorization and security review.
+The existing synthetic demo routes and product/tier catalogs are public; they contain only bundled synthetic data or configuration metadata. They are not tenant data. Before production launch, additionally complete project-level review, backups/restore testing, retention policy, invite/member-management design, monitoring, HTTPS deployment, rate limits, and approved Supabase/OpenAI configuration. Do not submit actual HR/financial data without separate privacy/security review.

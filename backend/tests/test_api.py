@@ -10,14 +10,14 @@ client = TestClient(app)
 
 
 class ProductApiTests(unittest.TestCase):
-    def test_catalog_marks_operation_one_as_roles_only(self):
+    def test_catalog_marks_operation_one_as_advisory_workflows(self):
         response = client.get("/api/products")
         self.assertEqual(response.status_code, 200)
         catalog = response.json()
         self.assertEqual([item["name"] for item in catalog], ["Marketing", "Executive", "Operation One"])
         operation_one = catalog[2]
         self.assertEqual(operation_one["status"], "catalog")
-        self.assertIn("no enabled workflows", operation_one["description"])
+        self.assertIn("role-specific advisory workflows", operation_one["description"])
 
     def test_marketing_demo_is_synthetic_and_review_only(self):
         response = client.post("/api/products/marketing/demo")
@@ -36,12 +36,12 @@ class ProductApiTests(unittest.TestCase):
         self.assertFalse(result["action_allowed"])
         self.assertEqual(len(result["report"]["pillar_results"]), 7)
 
-    def test_operation_one_exposes_five_role_definitions_only(self):
+    def test_operation_one_exposes_five_role_workflow_contracts(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
             response = client.get("/api/products/operation-one/agents")
         self.assertEqual(response.status_code, 200)
         catalog = response.json()
-        self.assertEqual(catalog["mode"], "role_definitions_only")
+        self.assertEqual(catalog["mode"], "advisory_draft_workflows")
         self.assertFalse(catalog["draft_runtime_enabled"])
         self.assertFalse(catalog["execution_enabled"])
         self.assertFalse(catalog["live_ai_enabled"])
@@ -64,6 +64,9 @@ class ProductApiTests(unittest.TestCase):
         self.assertEqual(len({agent["prompt"] for agent in catalog["agents"]}), 5)
         self.assertTrue(all(agent["input_contract"]["required"] for agent in catalog["agents"]))
         self.assertTrue(all(agent["output_contract"]["required"] for agent in catalog["agents"]))
+        self.assertTrue(all(agent["workflow"]["task_types"] for agent in catalog["agents"]))
+        self.assertTrue(all(agent["workflow"]["input_fields"] for agent in catalog["agents"]))
+        self.assertTrue(all(agent["workflow"]["output_contract"]["required"] for agent in catalog["agents"]))
         self.assertTrue(all(agent["approval_required"] for agent in catalog["agents"]))
         self.assertTrue(all(not agent["can_execute"] for agent in catalog["agents"]))
         self.assertTrue(all(agent["execution_mode"] == "not_configured" for agent in catalog["agents"]))
@@ -83,10 +86,10 @@ class ProductApiTests(unittest.TestCase):
         self.assertFalse(catalog["execution_enabled"])
         self.assertFalse(catalog["external_actions_enabled"])
 
-    def test_operation_one_has_no_workflow_demo(self):
+    def test_operation_one_has_no_public_synthetic_demo(self):
         response = client.post("/api/products/operation-one/demo")
         self.assertEqual(response.status_code, 409)
-        self.assertIn("no workflows are enabled", response.json()["detail"])
+        self.assertIn("authenticated role-specific draft workflows", response.json()["detail"])
 
     def test_http_routes_preserve_product_boundaries(self):
         catalog = client.get("/api/products")
@@ -101,7 +104,7 @@ class ProductApiTests(unittest.TestCase):
         self.assertFalse(operation_agents.json()["execution_enabled"])
         operation_one = client.post("/api/products/operation-one/demo")
         self.assertEqual(operation_one.status_code, 409)
-        self.assertIn("no workflows are enabled", operation_one.json()["detail"])
+        self.assertIn("authenticated role-specific draft workflows", operation_one.json()["detail"])
 
     def test_shared_entitlement_catalog_has_nine_unconfigured_records(self):
         response = client.get("/api/entitlements/catalog")

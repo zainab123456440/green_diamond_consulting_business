@@ -1,0 +1,33 @@
+.team { background:#fff; border:1px solid #e6e7f0; border-radius:16px; padding:18px; min-width:0; }
+.team h2 { margin:0; font-size:18px; }
+.team h3 { margin:14px 0 8px; font-size:14px; }
+.note { margin:4px 0; color:#666b85; font-size:13px; }
+.team button { font:inherit; cursor:pointer; }
+.team button:disabled { opacity:.5; cursor:not-allowed; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin-top:14px; }
+.agent { display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid #e6e7f0; border-radius:14px; padding:14px; color:#171a2b; font-size:13px; min-width:0; }
+.agent small { color:#5b45e0; font-weight:700; text-transform:uppercase; }
+.agent h3, .agent p, .agent ul { margin:0; }
+.agent h3 { font-size:16px; }
+.agent ul { padding-left:18px; margin:8px 0; }
+.agent summary { cursor:pointer; font-weight:600; }
+.agent button { margin-top:auto; border:1px solid #d9dbe7; background:#fff; color:#171a2b; border-radius:10px; padding:8px; }
+.agent[data-selected="true"] { border-color:#5b45e0; box-shadow:0 0 0 2px #5b45e0; }
+.agent button[aria-pressed="true"] { background:#5b45e0; border-color:#5b45e0; color:#fff; }
+.form { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+.form label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:14px; }
+.form input:not([type="checkbox"]), .team select { font:inherit; border:1px solid #d9dbe7; border-radius:10px; padding:9px; background:#fff; color:#171a2b; }
+.form input:not([type="checkbox"]) { width:100%; box-sizing:border-box; font-weight:400; }
+.form fieldset { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; border:1px solid #e6e7f0; border-radius:12px; padding:12px; margin:0; min-width:0; }
+.form legend { font-weight:700; font-size:14px; }
+.form label.check { flex-direction:row; align-items:flex-start; font-weight:400; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; }
+.actions button { border:1px solid #d9dbe7; background:#fff; color:#171a2b; border-radius:10px; padding:9px 16px; }
+.actions .primary { background:#5b45e0; border-color:#5b45e0; color:#fff; font-weight:700; }
+.error { color:#b42318; margin:0; font-size:13px; }
+.draft { border:1px solid #e6e7f0; border-radius:12px; padding:12px; margin-top:10px; }
+.draft header { display:flex; justify-content:space-between; gap:8px; }
+.draft header span { font-size:12px; font-weight:700; color:#8a6100; }
+.draft header span[data-status="Approved"] { color:#13794a; }
+.draft header span[data-status="Rejected"] { color:#b42318; }
+.draft pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:14px; }

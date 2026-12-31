@@ -4,6 +4,15 @@ import ModuleSidebar from "./module-sidebar";
 import ModuleOverview from "./module-overview";
 import OperationOneWorkflows from "./operation-one-workflows";
 import ProductMembershipPlans from "./product-membership-plans";
+import MarketingDashboard from "./marketing-dashboard";
+import MarketingAgents from "./marketing-agents";
+
+// Which agents appear in each Marketing sidebar section. No list means all nine.
+const MARKETING_AGENT_SECTIONS: Record<string, { only?: string[] }> = {
+  agents: {},
+  campaigns: { only: ["research", "strategy", "copy", "video", "publish", "engage", "sales"] },
+  reports: { only: ["analytics", "coordinator"] },
+};
 
 export default function ProductWorkspace({
   productId,
@@ -17,15 +26,21 @@ export default function ProductWorkspace({
 
   if (!product || !section) return <p className="notice error">Unknown product section.</p>;
 
+  const isMarketing = productId === "marketing";
+  const isMarketingHub = isMarketing && section.id === "overview";
+  const agentSection = isMarketing ? MARKETING_AGENT_SECTIONS[section.id] : undefined;
+
   return (
     <div className="module-layout">
       <ModuleSidebar productId={productId} productName={product.name} />
       <main className="module-content">
-        <header className="product-header">
-          <p className="eyebrow">{product.name.toUpperCase()} · {section.label.toUpperCase()}</p>
-          <h1>{section.title}</h1>
-          <p className="lede">{section.description}</p>
-        </header>
+        {!isMarketingHub && (
+          <header className="product-header">
+            <p className="eyebrow">{product.name.toUpperCase()} · {section.label.toUpperCase()}</p>
+            <h1>{section.title}</h1>
+            {!agentSection && <p className="lede">{section.description}</p>}
+          </header>
+        )}
 
         <aside className="guardrail" aria-label="Module boundaries">
           {productId === "operation-one" ? (
@@ -33,6 +48,16 @@ export default function ProductWorkspace({
               <strong>Advisory drafts only.</strong> Five role-specific workflows can generate
               tenant-scoped drafts when Supabase and OpenAI are configured. Every draft requires
               human review; no publishing, transactions, HR decisions, or external actions are enabled.
+            </>
+          ) : isMarketingHub ? (
+            <>
+              <strong>Preview.</strong> Figures, posts and calendar entries are sample data. No social
+              accounts are connected and nothing is published.
+            </>
+          ) : agentSection ? (
+            <>
+              <strong>Drafts only.</strong> Every result needs human review. Nothing is published or
+              sent. Demo results are placeholders.
             </>
           ) : (
             <>
@@ -43,21 +68,25 @@ export default function ProductWorkspace({
           )}
         </aside>
 
-        {productId !== "operation-one" && section.availability === "not-configured" && (
+        {!isMarketing && productId !== "operation-one" && section.availability === "not-configured" && (
           <p className="notice" role="status">
             <strong>Setup required.</strong> {section.description}
           </p>
         )}
+
+        {isMarketingHub && <MarketingDashboard />}
+        {agentSection && <MarketingAgents key={section.id} only={agentSection.only} />}
+
         {productId === "operation-one" ? (
           <OperationOneWorkflows sectionId={section.id} />
         ) : section.id === "overview" ? (
           <ModuleOverview productId={productId} />
-        ) : (
+        ) : !agentSection ? (
           <p className="notice" role="status">
             This section has no live tenant-backed workflow yet. No sample records or results are
             displayed.
           </p>
-        )}
+        ) : null}
         <ProductMembershipPlans productId={productId} productName={product.name} />
       </main>
     </div>

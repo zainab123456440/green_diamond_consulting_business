@@ -2,31 +2,28 @@ import ProductCatalog from "../components/product-catalog";
 
 export default function Home() {
   return (
-    <main className="shell">
+    <main className="shell home">
       <header className="masthead">
-        <div className="brand-mark" aria-hidden="true">GD</div>
-        <div>
-          <p className="eyebrow">GREEN DIAMOND</p>
-          <h1>Choose a product module</h1>
-          <p className="lede">
-            Select Marketing, Executive, or Operation One to open its overview and module-specific navigation.
-          </p>
+        <div className="brand">
+          <div className="brand-mark" aria-hidden="true">GD</div>
+          <span>Green Diamond</span>
         </div>
+        <h1>Your work, <em>in one place.</em></h1>
+        <p className="lede">
+          Marketing, Executive and Operation One, each with its own overview and navigation.
+        </p>
+        <a className="cta" href="#products">Explore modules →</a>
       </header>
-      <section aria-labelledby="products-heading">
+
+      <section id="products" aria-labelledby="products-heading">
         <div className="section-heading">
           <div>
             <p className="eyebrow">PRODUCT MODULES</p>
-            <h2 id="products-heading">Choose a workspace</h2>
+            <h2 id="products-heading">Choose your workspace</h2>
           </div>
-          <span className="mode-label">OFFLINE / SYNTHETIC ONLY</span>
         </div>
         <ProductCatalog />
       </section>
-      <aside className="guardrail">
-        <strong>No production connections.</strong> Current product modules do not enable live AI,
-        publishing, integrations, or autonomous workflows.
-      </aside>
     </main>
   );
 }

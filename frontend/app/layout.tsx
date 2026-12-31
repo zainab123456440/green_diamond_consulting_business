@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import AuthGate from "../components/auth-gate";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Green Diamond",
-  description: "Marketing and Executive review pilots plus the Operation One role catalog.",
+  description: "Separate Marketing, Executive, and Operation One product modules.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AuthGate>{children}</AuthGate>
+      </body>
     </html>
   );
 }

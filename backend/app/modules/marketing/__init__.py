@@ -1,0 +1,1 @@
+"""Marketing product HTTP boundary."""

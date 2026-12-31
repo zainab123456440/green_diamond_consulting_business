@@ -1,0 +1,44 @@
+from .contracts import EntitlementDefinition, Product
+
+PRODUCTS: tuple[Product, ...] = (
+    {
+        "id": "marketing",
+        "name": "Marketing",
+        "status": "available",
+        "description": "Nine-role workforce with deterministic, synthetic review fixtures.",
+    },
+    {
+        "id": "executive",
+        "name": "Executive",
+        "status": "available",
+        "description": "Seven-pillar advisory with offline, synthetic review fixtures.",
+    },
+    {
+        "id": "operation-one",
+        "name": "Operation One",
+        "status": "catalog",
+        "description": "Five-role all-operations overview; role definitions only, with no enabled workflows or integrations.",
+    },
+)
+
+TIERS = (
+    ("essential", "Essential"),
+    ("growth", "Growth"),
+    ("enterprise", "Enterprise"),
+)
+
+ENTITLEMENTS: tuple[EntitlementDefinition, ...] = tuple(
+    {
+        "id": f"{product['id']}.{tier_id}",
+        "product_id": product["id"],
+        "tier_id": tier_id,
+        "name": tier_name,
+        "provider": "kajabi",
+        "offer_id": None,
+        "status": "unconfigured",
+        "price": None,
+        "quotas": None,
+    }
+    for product in PRODUCTS
+    for tier_id, tier_name in TIERS
+)

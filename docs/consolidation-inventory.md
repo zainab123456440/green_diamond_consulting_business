@@ -12,9 +12,10 @@ Both source folders were accessible during inspection. The original source folde
 | `Green_Diamond_AI_Workforce_Developer_Proof_Handoff_v1 (2)` | `runner.py`, `verify_offline.py`, `owner_brief.py`, `dashboard_export.py`, all nine agent definitions, both knowledge files, both examples, and all three tests | `backend\app\workforce\`; preserves the separate nine-role workflow, prompts, claim controls and outputs |
 | Same Source B | `ROLE_ACCEPTANCE.md`, `docs\COST_CONTROL_REQUIREMENTS.md`, `docs\PROOF_ACCEPTANCE.md` | `docs\workforce-role-acceptance.md`, `docs\cost-control-requirements.md`, `docs\proof-acceptance.md` |
 | User-directed addition | Five Operation One role titles, high-level role focus and boundaries | `backend\app\operation_one\agents.json`; definitions-only API and frontend overview |
-| New application files | Next.js shell, FastAPI local fixture API, test/setup scripts, and this inventory | `frontend\`, `backend\`, `scripts\`, `docs\` |
+| New application files | Next.js product routes/shared components, FastAPI per-product routers/shared contracts, unconfigured tier metadata, and test/setup scripts | `frontend\app\`, `frontend\components\`, `frontend\lib\`, `backend\app\modules\`, `backend\app\shared\`, `scripts\` |
+| User-directed foundation | Five separate advisory-only Operation One prompts/contracts plus tenant-safe database migration and authenticated data adapters | `backend\app\operation_one\agents\`, `supabase\migrations\`, `backend\app\shared\`, and product routers |
 
-The supplied archives did not define Operation One. The application now includes a newly added, definitions-only catalog for the five user-requested role titles; this is a role overview, not an archived implementation or enabled workflow. It does not relabel the Executive `operations` advisor as Operation One. Kajabi plan mappings remain out of scope.
+The supplied archives did not define Operation One. The application includes a definitions-only catalog for the five user-requested role titles and new role-specific prompts/contracts; these are not an archived implementation or enabled workflow. It does not relabel the Executive `operations` advisor as Operation One. Shared Essential/Growth/Enterprise metadata is unconfigured schema preparation only; Kajabi offers, prices, quotas, feature scopes, and access enforcement remain out of scope. The database migration is scaffolding and has not been applied to a live Supabase project.
 
 ## Excluded
 

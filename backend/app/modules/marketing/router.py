@@ -1,34 +1,10 @@
-from tempfile import TemporaryDirectory
-
 from fastapi import APIRouter, Depends, status
 
-from ...workforce import runner
 from ...shared.schemas import WorkspaceCreate
 from ...shared.supabase_rest import require_single_record
 from ...shared.tenant import TenantContext, get_tenant_context
 
 router = APIRouter(prefix="/api/products/marketing", tags=["marketing"])
-
-
-@router.post("/demo")
-def run_synthetic_demo():
-    source = runner.ROOT
-    input_data = runner.read(source / "examples" / "pilot_input.json")
-    knowledge = runner.read(source / "knowledge" / "green_diamond.json")
-    with TemporaryDirectory(prefix="green-diamond-marketing-") as output:
-        _, run = runner.run(
-            input_data,
-            knowledge,
-            selection="nine",
-            mode="fixture",
-            output=output,
-        )
-    return {
-        "product": "marketing",
-        "mode": "synthetic_fixture_only",
-        "action_allowed": False,
-        "run": run,
-    }
 
 
 @router.get("/workspaces")

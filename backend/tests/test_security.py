@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.main import _cors_allowed_origins
 from app.operation_one.catalog import AGENT_IDS, AGENTS_PATH, get_agent_catalog
 from app.shared.auth import AuthenticatedUser, get_authenticated_user
 from app.shared.agent_runtime import execute_agent
@@ -22,6 +23,37 @@ from app.shared.tenant import require_organization_membership
 PROJECT_URL = "https://sample-project.supabase.co"
 USER_ID = UUID("12345678-1234-5678-1234-567812345678")
 ORG_ID = UUID("87654321-4321-8765-4321-876543218765")
+
+
+class CorsConfigurationTests(unittest.TestCase):
+    def test_exact_https_origins_are_configurable_and_normalized(self):
+        with patch.dict(
+            os.environ,
+            {"CORS_ALLOWED_ORIGINS": " https://app.example.com/,https://admin.example.com "},
+        ):
+            self.assertEqual(
+                _cors_allowed_origins(),
+                ["https://app.example.com", "https://admin.example.com"],
+            )
+
+    def test_wildcard_and_nonlocal_http_origins_are_rejected(self):
+        for value in ("*", "https://*.example.com", "http://app.example.com"):
+            with self.subTest(value=value), patch.dict(os.environ, {"CORS_ALLOWED_ORIGINS": value}):
+                with self.assertRaises(RuntimeError):
+                    _cors_allowed_origins()
+
+    def test_patch_preflight_is_allowed_for_development_origin(self):
+        response = TestClient(app).options(
+            "/api/products/operation-one/tasks",
+            headers={
+                "Origin": "http://localhost:3000",
+                "Access-Control-Request-Method": "PATCH",
+                "Access-Control-Request-Headers": "authorization,content-type",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], "http://localhost:3000")
+        self.assertIn("PATCH", response.headers["access-control-allow-methods"])
 
 
 class JwtVerificationTests(unittest.TestCase):
@@ -172,11 +204,14 @@ class ProtectedDataRouteTests(unittest.TestCase):
 
     def test_production_data_route_requires_a_bearer_token(self):
         app.dependency_overrides.clear()
-        response = self.client.get(
+        for path in (
             "/api/products/marketing/workspaces",
-            params={"organization_id": str(ORG_ID)},
-        )
-        self.assertEqual(response.status_code, 401)
+            "/api/products/executive/assessments",
+            "/api/products/operation-one/tasks",
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(path, params={"organization_id": str(ORG_ID)})
+                self.assertEqual(response.status_code, 401)
 
     def test_unmember_is_rejected_before_module_data_query(self):
         self.database.member = False

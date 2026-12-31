@@ -5,7 +5,7 @@ export type ModuleSection = {
   label: string;
   title: string;
   description: string;
-  availability: "demo" | "catalog" | "not-configured";
+  availability: "catalog" | "not-configured";
 };
 
 export const MODULE_SECTIONS: Record<ProductId, ModuleSection[]> = {
@@ -14,15 +14,15 @@ export const MODULE_SECTIONS: Record<ProductId, ModuleSection[]> = {
       id: "overview",
       label: "Overview",
       title: "Marketing overview",
-      description: "View all nine Marketing roles, sample draft content, report status, and unavailable live integrations together.",
-      availability: "demo",
+      description: "View Marketing role definitions and the setup status of content, campaigns, and reporting.",
+      availability: "not-configured",
     },
     {
       id: "agents",
       label: "Agents",
       title: "Marketing agents",
-      description: "Review the bundled role sample from the existing synthetic demo.",
-      availability: "demo",
+      description: "Marketing role definitions are preserved; live role workflows are not configured.",
+      availability: "not-configured",
     },
     {
       id: "campaigns",
@@ -35,8 +35,8 @@ export const MODULE_SECTIONS: Record<ProductId, ModuleSection[]> = {
       id: "reports",
       label: "Reports",
       title: "Marketing reports",
-      description: "Run the existing synthetic sample; no live analytics or reporting integration is connected.",
-      availability: "demo",
+      description: "Live analytics, reporting, and tenant-backed report workflows are not configured.",
+      availability: "not-configured",
     },
   ],
   executive: [
@@ -44,22 +44,22 @@ export const MODULE_SECTIONS: Record<ProductId, ModuleSection[]> = {
       id: "overview",
       label: "Overview",
       title: "Executive overview",
-      description: "View all seven pillars, the synthetic assessment, action proposals, and report status together.",
-      availability: "demo",
+      description: "View the seven role definitions and setup status for evidence, assessments, actions, and reports.",
+      availability: "not-configured",
     },
     {
       id: "pillars",
       label: "Seven pillars",
       title: "Seven pillars",
-      description: "Review the existing deterministic sample covering the Executive advisory framework.",
-      availability: "demo",
+      description: "The seven pillar definitions are preserved; approved client evidence and live assessments are not configured.",
+      availability: "not-configured",
     },
     {
       id: "assessments",
       label: "Assessments",
       title: "Assessments",
-      description: "Run the offline sample only; this screen does not create or persist organization assessments.",
-      availability: "demo",
+      description: "Assessment records have a basic authenticated API; the evidence intake and user-facing workflow are not implemented.",
+      availability: "not-configured",
     },
     {
       id: "actions",

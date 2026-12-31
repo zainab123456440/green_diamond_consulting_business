@@ -4,7 +4,6 @@ import {
   type OperationAgentCatalog,
   type OperationTask,
   type Organization,
-  type ProductId,
 } from "./contracts";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -349,8 +348,4 @@ export function approveOperationTask(
     accessToken,
     { method: "POST" },
   );
-}
-
-export function getSyntheticProductDemo(productId: Exclude<ProductId, "operation-one">) {
-  return requestJson(`${API_BASE}/api/products/${productId}/demo`, { method: "POST" });
 }

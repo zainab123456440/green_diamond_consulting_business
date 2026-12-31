@@ -101,14 +101,10 @@ h1 { max-width: 760px; margin-bottom: 12px; font-size: clamp(2rem, 5vw, 3.35rem)
 .notice.error { border: 1px solid #e9bdb8; background: #fff4f2; color: #842d25; }
 .local-preview-banner { padding: 12px max(24px, calc((100% - 1160px) / 2)); border-bottom: 2px solid #9a5013; background: #fff0d6; color: #60370e; font-size: .9rem; line-height: 1.55; }
 .local-preview-banner code { margin: 0 3px; padding: 2px 5px; border-radius: 4px; background: #ffe1ad; font-size: .84rem; }
-.result-panel { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
-.result-panel pre { max-height: 600px; overflow: auto; margin: 18px 0 0; padding: 16px; border-radius: 8px; background: #f2f6f2; color: #243d33; font-size: .82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .operation-workbench { display: grid; gap: 24px; }
 .module-overview { display: grid; gap: 20px; }
-.overview-sample-heading, .overview-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
-.overview-sample-heading { padding: 18px 0 4px; }
-.overview-sample-heading h2, .overview-panel-heading h2 { margin: 0 0 8px; font-size: 1.35rem; }
-.overview-sample-heading .secondary-button { flex: 0 0 auto; }
+.overview-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.overview-panel-heading h2 { margin: 0 0 8px; font-size: 1.35rem; }
 .overview-panel { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
 .overview-panel-heading { align-items: center; }
 .overview-panel-heading .eyebrow { margin-bottom: 5px; }
@@ -163,7 +159,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
   .module-sidebar { position: static; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 4px; padding: 10px; }
   .module-sidebar-title { grid-column: 1 / -1; }
   .organization-panel { flex-direction: column; }
-  .overview-sample-heading, .overview-panel-heading { align-items: flex-start; flex-direction: column; }
+  .overview-panel-heading { align-items: flex-start; flex-direction: column; }
 }
 
 @media (max-width: 540px) {

@@ -1,8 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
-import { getSyntheticProductDemo } from "../lib/api";
 import { PRODUCTS, type ProductId } from "../lib/contracts";
 import { getModuleSection } from "../lib/module-navigation";
 import ModuleSidebar from "./module-sidebar";
@@ -19,28 +14,8 @@ export default function ProductWorkspace({
 }) {
   const product = PRODUCTS.find((item) => item.id === productId);
   const section = getModuleSection(productId, sectionId);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [result, setResult] = useState<unknown>(null);
-  async function loadOverview() {
-    setBusy(true);
-    setError("");
-    setResult(null);
-    try {
-      if (productId !== "operation-one") setResult(await getSyntheticProductDemo(productId));
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Could not load this product.");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   if (!product || !section) return <p className="notice error">Unknown product section.</p>;
-
-  const canLoad =
-    productId !== "operation-one" &&
-    section.id !== "overview" &&
-    section.availability === "demo";
 
   return (
     <div className="module-layout">
@@ -50,13 +25,6 @@ export default function ProductWorkspace({
           <p className="eyebrow">{product.name.toUpperCase()} · {section.label.toUpperCase()}</p>
           <h1>{section.title}</h1>
           <p className="lede">{section.description}</p>
-          {canLoad && (
-            <button className="button" disabled={busy} onClick={loadOverview} type="button">
-              {busy
-                ? "Loading…"
-                : "Run synthetic sample"}
-            </button>
-          )}
         </header>
 
         <aside className="guardrail" aria-label="Module boundaries">
@@ -68,29 +36,27 @@ export default function ProductWorkspace({
             </>
           ) : (
             <>
-              <strong>Review only.</strong> This page uses bundled offline/synthetic samples.
-              Authenticated agent-draft APIs require backend OpenAI configuration; publishing,
-              integrations, and autonomous actions are not enabled.
+              <strong>Live workflows are not configured.</strong> No synthetic results are shown.
+              Marketing and Executive require approved client data and product workflows before
+              they can create real assessments, content, campaigns, or reports.
             </>
           )}
         </aside>
 
         {productId !== "operation-one" && section.availability === "not-configured" && (
           <p className="notice" role="status">
-            <strong>Not configured.</strong> {section.description}
+            <strong>Setup required.</strong> {section.description}
           </p>
         )}
-        {error && <p className="notice error" role="alert">{error}</p>}
         {productId === "operation-one" ? (
           <OperationOneWorkflows sectionId={section.id} />
         ) : section.id === "overview" ? (
           <ModuleOverview productId={productId} />
-        ) : null}
-        {result !== null && (
-          <section className="result-panel" aria-live="polite">
-            <p className="eyebrow">SYNTHETIC MODULE RESPONSE</p>
-            <pre>{JSON.stringify(result, null, 2)}</pre>
-          </section>
+        ) : (
+          <p className="notice" role="status">
+            This section has no live tenant-backed workflow yet. No sample records or results are
+            displayed.
+          </p>
         )}
         <ProductMembershipPlans productId={productId} productName={product.name} />
       </main>

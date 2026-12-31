@@ -7,7 +7,7 @@ TierId = Literal["essential", "growth", "enterprise"]
 class Product(TypedDict):
     id: ProductId
     name: str
-    status: Literal["available", "catalog"]
+    status: Literal["catalog"]
     description: str
 
 

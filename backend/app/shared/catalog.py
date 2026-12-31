@@ -4,14 +4,14 @@ PRODUCTS: tuple[Product, ...] = (
     {
         "id": "marketing",
         "name": "Marketing",
-        "status": "available",
-        "description": "Nine-role workforce with deterministic, synthetic review fixtures.",
+        "status": "catalog",
+        "description": "Nine preserved role definitions; live campaign workflows and client data setup are required.",
     },
     {
         "id": "executive",
         "name": "Executive",
-        "status": "available",
-        "description": "Seven-pillar advisory with offline, synthetic review fixtures.",
+        "status": "catalog",
+        "description": "Seven preserved pillar definitions; approved client evidence and live assessment workflows are required.",
     },
     {
         "id": "operation-one",

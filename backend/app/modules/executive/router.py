@@ -3,7 +3,6 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from ...executive import runner
 from ...shared.schemas import ActionCreate, AssessmentCreate
 from ...shared.supabase_rest import require_single_record
 from ...shared.tenant import (
@@ -14,19 +13,6 @@ from ...shared.tenant import (
 )
 
 router = APIRouter(prefix="/api/products/executive", tags=["executive"])
-
-
-@router.post("/demo")
-def run_offline_demo():
-    source = runner.ROOT
-    input_data = runner.load(source / "examples" / "pilot_input.json")
-    report = runner.assess(input_data, input_data["tenant_id"])
-    return {
-        "product": "executive",
-        "mode": report["mode"],
-        "action_allowed": report["action_allowed"],
-        "report": report,
-    }
 
 
 @router.get("/assessments")

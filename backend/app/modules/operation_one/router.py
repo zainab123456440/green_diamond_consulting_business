@@ -31,14 +31,6 @@ def list_agents():
     return get_agent_catalog()
 
 
-@router.post("/demo")
-def unavailable_demo():
-    raise HTTPException(
-        status_code=409,
-        detail="Operation One uses authenticated role-specific draft workflows; this public demo route is not available.",
-    )
-
-
 @router.get("/tasks")
 def list_tasks(scope: TenantContext = Depends(get_tenant_context)):
     try:

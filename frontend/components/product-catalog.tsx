@@ -11,16 +11,14 @@ export default function ProductCatalog() {
             <span className="product-icon" aria-hidden="true">
               {product.id === "marketing" ? "M" : product.id === "executive" ? "E" : "O"}
             </span>
-            <span className={`status ${product.status === "catalog" ? "placeholder" : product.status}`}>
-              {product.status === "catalog" ? "Role catalog" : "Pilot available"}
+            <span className="status placeholder">
+              {product.id === "operation-one" ? "Draft workflows" : "Setup required"}
             </span>
           </div>
           <h2>{product.name}</h2>
           <p>{product.description}</p>
           <Link className="button" href={`/${product.id}`}>
-            {product.status === "catalog"
-              ? "Explore five roles"
-              : "Open product"}
+            {product.id === "operation-one" ? "Open workflows" : "View setup status"}
           </Link>
         </article>
       ))}

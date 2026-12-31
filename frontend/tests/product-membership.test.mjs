@@ -61,3 +61,29 @@ test("membership cards stay inside the shared product workspace, not a separate 
   assert.doesNotMatch(home, /\/entitlements/);
   await assert.rejects(access(new URL("../app/entitlements/page.tsx", import.meta.url)));
 });
+
+test("membership cards clearly show unavailable configuration with responsive tier styling", async () => {
+  const [component, styles] = await Promise.all([
+    readFile(new URL("../components/product-membership-plans.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(component, /membership-card-\$\{tier\.id\}/);
+  assert.ok(styles.includes(".membership-card {"));
+  assert.ok(styles.includes(".membership-card-growth"));
+  assert.ok(styles.includes(".membership-card-enterprise"));
+  assert.match(component, /Purchasing unavailable/);
+  assert.match(component, /Not available for purchase/);
+  assert.match(component, /Kajabi offer/);
+  assert.match(component, /PROPOSED FUNCTIONAL SCOPE/);
+  assert.match(component, /Features and limits are pending client definition/);
+  assert.match(component, /bilingual content or script drafts/);
+  assert.match(component, /no unlimited data or automatic external actions/);
+  assert.match(component, /Seven-pillar assessment with evidence-linked findings/);
+  assert.match(component, /no autonomous decisions/);
+  assert.match(component, /Exact pricing, usage limits/);
+  assert.match(component, /Checkout/);
+  assert.doesNotMatch(component, /<a\b|<button\b|href=/);
+  assert.ok(styles.includes(".entitlement-grid { display: grid; grid-template-columns: repeat(3,"));
+  assert.ok(styles.includes(".entitlement-grid { grid-template-columns: repeat(2,"));
+  assert.ok(styles.includes(".entitlement-grid { grid-template-columns: 1fr;"));
+});

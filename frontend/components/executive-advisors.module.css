@@ -1,0 +1,27 @@
+.team { display: grid; gap: 1.25rem; color: #10291f; }
+.note { margin: 0; color: #55685e; }
+.form, .result { display: grid; gap: 1rem; padding: clamp(1.1rem, 3vw, 1.75rem); background: #fff; border: 1px solid #e3eee6; border-radius: 20px; box-shadow: 0 12px 32px rgba(16, 41, 31, 0.07); }
+.form { scroll-margin-top: 1rem; }
+.form h3 { margin: 0; }
+.form fieldset { border: 1px solid #e3eee6; border-radius: 16px; padding: 1rem; margin: 0; }
+.form legend { font-weight: 700; padding: 0 0.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+.grid label { display: grid; gap: 0.35rem; align-content: start; font-size: 0.9rem; font-weight: 600; }
+.grid input, .grid select { width: 100%; padding: 0.65rem 0.75rem; font: inherit; font-weight: 400; color: inherit; background: #f8fbf9; border: 1px solid #cfdfd4; border-radius: 10px; transition: border-color 0.2s, box-shadow 0.2s; }
+.grid input:focus, .grid select:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.actions button { padding: 0.7rem 1.25rem; font: inherit; font-weight: 600; color: #047857; background: #fff; border: 1.5px solid #059669; border-radius: 999px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.actions button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(4, 120, 87, 0.2); }
+.actions button:focus-visible { outline: 3px solid #d69e2e; outline-offset: 3px; }
+.actions button:disabled { opacity: 0.6; cursor: wait; }
+.actions .primary { color: #fff; border-color: transparent; background: linear-gradient(120deg, #047857, #059669); }
+.message { margin: 0; padding: 0.85rem 1rem; background: #fef3c7; border-radius: 12px; }
+.result { border-left: 8px solid #059669; animation: rise 0.5s ease backwards; }
+.result[data-health="risk"] { border-left-color: #c2410c; }
+.result[data-health="unknown"] { border-left-color: #b7791f; }
+.result header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 1.05rem; }
+.result header span { font-size: 0.85rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: #f0f7f2; }
+.result p { margin: 0; line-height: 1.5; }
+.result pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .team * { animation: none !important; transition: none !important; } }

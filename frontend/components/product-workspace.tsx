@@ -6,6 +6,8 @@ import OperationOneWorkflows from "./operation-one-workflows";
 import ProductMembershipPlans from "./product-membership-plans";
 import MarketingDashboard from "./marketing-dashboard";
 import MarketingAgents from "./marketing-agents";
+import ExecutiveAdvisors from "./executive-advisors";
+import ExecutiveSidebar from "./executive-sidebar";
 
 // Which agents appear in each Marketing sidebar section. No list means all nine.
 const MARKETING_AGENT_SECTIONS: Record<string, { only?: string[] }> = {
@@ -29,10 +31,15 @@ export default function ProductWorkspace({
   const isMarketing = productId === "marketing";
   const isMarketingHub = isMarketing && section.id === "overview";
   const agentSection = isMarketing ? MARKETING_AGENT_SECTIONS[section.id] : undefined;
+  const showExecutive = productId === "executive" && (section.id === "overview" || section.id === "agents");
 
   return (
     <div className="module-layout">
-      <ModuleSidebar productId={productId} productName={product.name} />
+      {productId === "executive" ? (
+        <ExecutiveSidebar />
+      ) : (
+        <ModuleSidebar productId={productId} productName={product.name} />
+      )}
       <main className="module-content">
         {!isMarketingHub && (
           <header className="product-header">
@@ -59,6 +66,11 @@ export default function ProductWorkspace({
               <strong>Drafts only.</strong> Every result needs human review. Nothing is published or
               sent. Demo results are placeholders.
             </>
+          ) : showExecutive ? (
+            <>
+              <strong>Preview.</strong> The assessment server is not connected. The sample report uses
+              fictional data, and approvals are not saved.
+            </>
           ) : (
             <>
               <strong>Live workflows are not configured.</strong> No synthetic results are shown.
@@ -76,18 +88,21 @@ export default function ProductWorkspace({
 
         {isMarketingHub && <MarketingDashboard />}
         {agentSection && <MarketingAgents key={section.id} only={agentSection.only} />}
+        {showExecutive && <ExecutiveAdvisors />}
 
         {productId === "operation-one" ? (
           <OperationOneWorkflows sectionId={section.id} />
         ) : section.id === "overview" ? (
           <ModuleOverview productId={productId} />
-        ) : !agentSection ? (
+        ) : !agentSection && !showExecutive ? (
           <p className="notice" role="status">
             This section has no live tenant-backed workflow yet. No sample records or results are
             displayed.
           </p>
         ) : null}
-        <ProductMembershipPlans productId={productId} productName={product.name} />
+        <div id="plans">
+          <ProductMembershipPlans productId={productId} productName={product.name} />
+        </div>
       </main>
     </div>
   );

@@ -1,5 +1,16 @@
-// Static pillar definitions, taken from the role job descriptions. No backend needed.
+
 import type { RoleId } from "./executive";
+
+// Static pillar color definitions
+export const PILLAR_COLORS = {
+  leadership: { from: "#f59e0b", to: "#ea580c", solid: "#f59e0b" },
+  finance:    { from: "#10b981", to: "#0f766e", solid: "#10b981" },
+  operations: { from: "#3b82f6", to: "#4338ca", solid: "#3b82f6" },
+  marketing:  { from: "#ec4899", to: "#be123c", solid: "#ec4899" },
+  hr:         { from: "#a855f7", to: "#6d28d9", solid: "#a855f7" },
+  customer:   { from: "#06b6d4", to: "#0369a1", solid: "#06b6d4" },
+  compliance: { from: "#f43f5e", to: "#9f1239", solid: "#f43f5e" },
+} as const;
 
 export type PillarInfo = {
   title: string;
@@ -14,287 +25,300 @@ export type PillarInfo = {
 };
 
 export const PILLARS: Record<RoleId, PillarInfo> = {
-  "leadership": {
-    "title": "CEO Advisor",
-    "owner": "CEO",
-    "definition": "The pillar that decides where the company is going. It turns goals into a short list of priorities and checks whether the business is ready to grow before anyone commits to it.",
-    "color": "#b7791f",
-    "duties": [
+  leadership: {
+    title: "CEO Advisor",
+    owner: "CEO",
+    definition:
+      "The pillar that decides where the company is going. It turns goals into a short list of priorities and checks whether the business is ready to grow before anyone commits to it.",
+    color: PILLAR_COLORS.leadership.solid,
+    duties: [
       "Review objectives, growth priorities and blockers",
       "Prepare CEO decision briefs and sequence proposed investments",
-      "Reconcile conflicting recommendations with financial, capacity and risk evidence"
+      "Reconcile conflicting recommendations with financial, capacity and risk evidence",
     ],
-    "deliverables": [
+    deliverables: [
       "Top three proposed priorities",
       "Decisions requiring approval",
-      "Milestone progress and owner-time opportunities"
+      "Milestone progress and owner-time opportunities",
     ],
-    "kpis": [
+    kpis: [
       "Goal attainment",
       "Milestone status",
-      "Owner hours"
+      "Owner hours",
     ],
-    "escalation": [
+    escalation: [
       "Expansion without validated cash/capacity",
-      "Conflicting material recommendations"
+      "Conflicting material recommendations",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "finance": {
-    "title": "Know Your Numbers Advisor",
-    "owner": "Finance Lead",
-    "definition": "The pillar that keeps the business financially healthy. It shows what you earn, what it costs, how long your cash lasts and whether spending pays back.",
-    "color": "#047857",
-    "duties": [
+
+  finance: {
+    title: "Know Your Numbers Advisor",
+    owner: "Finance Lead",
+    definition:
+      "The pillar that keeps the business financially healthy. It shows what you earn, what it costs, how long your cash lasts and whether spending pays back.",
+    color: PILLAR_COLORS.finance.solid,
+    duties: [
       "Analyze collected revenue, cost structure, cash forecast and profitability",
       "Reconcile financial inputs and flag missing or stale evidence",
-      "Calculate margins, break-even, runway and ROI only via approved deterministic logic"
+      "Calculate margins, break-even, runway and ROI only via approved deterministic logic",
     ],
-    "deliverables": [
+    deliverables: [
       "Cash and margin exceptions",
       "Draft budget/variance analysis",
-      "Profitability and liquidity review"
+      "Profitability and liquidity review",
     ],
-    "kpis": [
+    kpis: [
       "Gross margin",
       "Operating margin",
       "Cash runway",
       "Contribution and break-even",
-      "ROI"
+      "ROI",
     ],
-    "escalation": [
+    escalation: [
       "Missing reconciliation",
       "Cash risk",
-      "Payment or budget decisions"
+      "Payment or budget decisions",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "operations": {
-    "title": "Operations Advisor",
-    "owner": "Operations Lead",
-    "definition": "The pillar that keeps work moving. It finds where tasks pile up or run late and shows what can be delegated, simplified or automated.",
-    "color": "#0e7490",
-    "duties": [
+
+  operations: {
+    title: "Operations Advisor",
+    owner: "Operations Lead",
+    definition:
+      "The pillar that keeps work moving. It finds where tasks pile up or run late and shows what can be delegated, simplified or automated.",
+    color: PILLAR_COLORS.operations.solid,
+    duties: [
       "Identify workflow bottlenecks, backlog and repetitive work",
       "Propose delegation and automation opportunities with human ownership",
-      "Track process quality, deadlines and delivery evidence"
+      "Track process quality, deadlines and delivery evidence",
     ],
-    "deliverables": [
+    deliverables: [
       "Priority bottlenecks",
       "Draft workflow/role changes",
-      "Process performance exceptions"
+      "Process performance exceptions",
     ],
-    "kpis": [
+    kpis: [
       "Backlog",
       "Cycle time",
       "On-time completion",
-      "Automation risk"
+      "Automation risk",
     ],
-    "escalation": [
+    escalation: [
       "Unverified process change",
       "Missed deliverable",
-      "High-risk automation"
+      "High-risk automation",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "marketing": {
-    "title": "Revenue Advisor",
-    "owner": "Sales Lead",
-    "definition": "The pillar that brings in customers. It follows the path from lead to client and shows which efforts are worth their cost.",
-    "color": "#be185d",
-    "duties": [
+
+  marketing: {
+    title: "Revenue Advisor",
+    owner: "Sales Lead",
+    definition:
+      "The pillar that brings in customers. It follows the path from lead to client and shows which efforts are worth their cost.",
+    color: PILLAR_COLORS.marketing.solid,
+    duties: [
       "Analyze lead generation, spend, pipeline and conversion",
       "Prioritize acquisition opportunities and follow-up recommendations",
-      "Recommend measurable campaigns for separate approved execution"
+      "Recommend measurable campaigns for separate approved execution",
     ],
-    "deliverables": [
+    deliverables: [
       "Pipeline and funnel review",
       "Draft recommendations for nine-agent marketing workforce",
-      "Attributed ROI and source gaps"
+      "Attributed ROI and source gaps",
     ],
-    "kpis": [
+    kpis: [
       "Qualified leads",
       "Conversion rate",
       "Customer acquisition cost",
-      "Attributed ROI"
+      "Attributed ROI",
     ],
-    "escalation": [
+    escalation: [
       "Unverified claims",
       "Missing spend/consent",
-      "No promised sales or automatic posting"
+      "No promised sales or automatic posting",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "hr": {
-    "title": "People Advisor",
-    "owner": "People Lead",
-    "definition": "The pillar that makes sure the right people can do the work. It compares available hours with demand and spots gaps in training and backup cover.",
-    "color": "#6d28d9",
-    "duties": [
+
+  hr: {
+    title: "People Advisor",
+    owner: "People Lead",
+    definition:
+      "The pillar that makes sure the right people can do the work. It compares available hours with demand and spots gaps in training and backup cover.",
+    color: PILLAR_COLORS.hr.solid,
+    duties: [
       "Evaluate aggregate staffing capacity and training gaps",
       "Recommend accountability, backup coverage and competency plans",
-      "Flag workload constraints and documentation needs"
+      "Flag workload constraints and documentation needs",
     ],
-    "deliverables": [
+    deliverables: [
       "Capacity gap and role coverage",
       "Proposed onboarding and training priorities",
-      "Accountability reviews"
+      "Accountability reviews",
     ],
-    "kpis": [
+    kpis: [
       "Staff capacity hours",
       "Training completion",
-      "Coverage gaps"
+      "Coverage gaps",
     ],
-    "escalation": [
+    escalation: [
       "Hiring, discipline or termination requiring human decision",
-      "Any solicitation of protected characteristics"
+      "Any solicitation of protected characteristics",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "customer": {
-    "title": "Client Advisor",
-    "owner": "Client Delivery Lead",
-    "definition": "The pillar that protects your client relationships. It tracks response times, open complaints and onboarding so problems are fixed before clients leave.",
-    "color": "#c2410c",
-    "duties": [
+
+  customer: {
+    title: "Client Advisor",
+    owner: "Client Delivery Lead",
+    definition:
+      "The pillar that protects your client relationships. It tracks response times, open complaints and onboarding so problems are fixed before clients leave.",
+    color: PILLAR_COLORS.customer.solid,
+    duties: [
       "Assess aggregate customer journey, response times and satisfaction",
       "Flag unmet expectations, open issues and retention risks",
-      "Recommend improvements to onboarding/service delivery"
+      "Recommend improvements to onboarding/service delivery",
     ],
-    "deliverables": [
+    deliverables: [
       "Service quality exceptions",
       "Draft customer experience improvement plan",
-      "Retention and complaint review"
+      "Retention and complaint review",
     ],
-    "kpis": [
+    kpis: [
       "Response time",
       "Complaint resolution",
       "Onboarding completion",
-      "Retention"
+      "Retention",
     ],
-    "escalation": [
+    escalation: [
       "Sensitive client record or complaint needing human follow-up",
-      "No direct client contact"
+      "No direct client contact",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
   },
-  "compliance": {
-    "title": "Risk Advisor",
-    "owner": "Compliance Lead",
-    "definition": "The pillar that keeps risk visible. It tracks review deadlines and missing evidence and sends legal or regulatory questions to a qualified person.",
-    "color": "#1d4ed8",
-    "duties": [
+
+  compliance: {
+    title: "Risk Advisor",
+    owner: "Compliance Lead",
+    definition:
+      "The pillar that keeps risk visible. It tracks review deadlines and missing evidence and sends legal or regulatory questions to a qualified person.",
+    color: PILLAR_COLORS.compliance.solid,
+    duties: [
       "Monitor approved deadlines and evidence completeness",
       "Flag expired documents, missing reviews and risk exposures",
-      "Route legal, licensing, regulatory and privacy exceptions to qualified reviewers"
+      "Route legal, licensing, regulatory and privacy exceptions to qualified reviewers",
     ],
-    "deliverables": [
+    deliverables: [
       "Deadline and evidence-gap register",
       "Draft corrective actions",
-      "Escalation summary"
+      "Escalation summary",
     ],
-    "kpis": [
+    kpis: [
       "Overdue items",
       "Evidence completeness",
       "Review age",
-      "Risk escalation status"
+      "Risk escalation status",
     ],
-    "escalation": [
+    escalation: [
       "Unverified regulation",
       "Legal/clinical decision",
-      "Potential privacy or licensing issue"
+      "Potential privacy or licensing issue",
     ],
-    "rhythm": [
+    rhythm: [
       [
         "Daily",
-        "Flag urgent evidence-backed exceptions"
+        "Flag urgent evidence-backed exceptions",
       ],
       [
         "Weekly",
-        "Review pillar KPIs, findings, risks, proposed owners and due dates"
+        "Review pillar KPIs, findings, risks, proposed owners and due dates",
       ],
       [
         "Monthly",
-        "Compare baseline, target and actual outcomes with source dates"
-      ]
-    ]
-  }
+        "Compare baseline, target and actual outcomes with source dates",
+      ],
+    ],
+  },
 };

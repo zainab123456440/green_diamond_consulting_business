@@ -11,12 +11,16 @@ const PRODUCT_IDS = new Set(["marketing", "executive", "operation-one"]);
 const TIER_IDS = new Set(TIERS.map((tier) => tier.id));
 
 async function requestJson(url: string, init?: RequestInit): Promise<unknown> {
-  const response = await fetch(url, init);
-  const body: unknown = await response.json();
+  const response = await fetch(url, init).catch(() => {
+    throw new Error("Cannot reach the server. Check that the backend is running.");
+  });
+  const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     const detail =
       typeof body === "object" && body !== null && "detail" in body
-        ? String(body.detail)
+        ? Array.isArray(body.detail)
+          ? "Please check the highlighted fields and try again."
+          : String(body.detail)
         : `Request failed (${response.status}).`;
     throw new Error(detail);
   }

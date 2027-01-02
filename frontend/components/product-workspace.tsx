@@ -52,9 +52,8 @@ export default function ProductWorkspace({
         <aside className="guardrail" aria-label="Module boundaries">
           {productId === "operation-one" ? (
             <>
-              <strong>Advisory drafts only.</strong> Five role-specific workflows can generate
-              tenant-scoped drafts when Supabase and OpenAI are configured. Every draft requires
-              human review; no publishing, transactions, HR decisions, or external actions are enabled.
+              <strong>Drafts only.</strong> A person reviews every result. Nothing is published, paid
+              or sent.
             </>
           ) : isMarketingHub ? (
             <>
@@ -100,9 +99,11 @@ export default function ProductWorkspace({
             displayed.
           </p>
         ) : null}
-        <div id="plans">
-          <ProductMembershipPlans productId={productId} productName={product.name} />
-        </div>
+        {section.id === "overview" && (
+          <div id="plans">
+            <ProductMembershipPlans productId={productId} productName={product.name} />
+          </div>
+        )}
       </main>
     </div>
   );

@@ -817,7 +817,7 @@ class AgentRuntimeTests(unittest.TestCase):
             json={"draft_output": output},
         )
         self.assertEqual(edited.status_code, 200, edited.text)
-        self.assertTrue(any(call[1] == "rpc/update_operation_one_draft_output" for call in self.database.calls))
+        self.assertTrue(any(call[0] == "POST" and call[1] == "rpc/update_operation_one_draft_output" for call in self.database.calls))
 
 
 class SupabaseRestClientTests(unittest.TestCase):

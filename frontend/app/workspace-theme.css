@@ -1,0 +1,53 @@
+/* Layout */
+.module-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; background: #f5f6fb; color: #171a2b; }
+.module-layout .module-content { min-width: 0; padding: 32px clamp(16px, 4vw, 44px); }
+
+/* Sidebar (first item in the layout) */
+.module-layout > :first-child:not(.module-content) { background: linear-gradient(180deg, #1e1b4b, #111029); color: #c7c9e8; padding: 22px 14px; border: 0; }
+.module-layout > :first-child:not(.module-content) :is(h1, h2, h3, strong) { color: #fff; }
+.module-layout > :first-child:not(.module-content) :is(p, span, small) { color: inherit; }
+.module-layout > :first-child:not(.module-content) ul { list-style: none; padding: 0; margin: 0; }
+.module-layout > :first-child:not(.module-content) a { display: block; padding: 10px 12px; margin-bottom: 4px; border-radius: 10px; color: #c7c9e8; text-decoration: none; transition: background .15s; }
+.module-layout > :first-child:not(.module-content) a:hover { background: rgba(255,255,255,.09); color: #fff; }
+.module-layout > :first-child:not(.module-content) a:is([aria-current="page"], .active) { background: #4f46e5; color: #fff; }
+
+/* Page header */
+.module-content .product-header { margin-bottom: 20px; padding: 26px 28px; border-radius: 18px; background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #fff; }
+.module-content .product-header h1 { margin: 6px 0; font-size: clamp(24px, 3vw, 32px); color: #fff; }
+.module-content .product-header :is(.eyebrow, .lede) { margin: 0; color: #e4e2ff; }
+.module-content .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+
+/* Notices */
+.module-content :is(.guardrail, .notice) { margin: 0 0 20px; padding: 14px 18px; border: 1px solid #fde1a6; border-left: 4px solid #f59e0b; border-radius: 12px; background: #fffaeb; color: #6b4708; line-height: 1.55; }
+.module-content .notice.error { border-color: #f8c4c4; border-left-color: #dc2626; background: #fef2f2; color: #991b1b; }
+
+/* Membership plans */
+.module-content .membership-plans { margin-top: 36px; }
+.module-content .membership-plans-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.module-content .membership-plans-header .lede { max-width: 640px; color: #6b7090; }
+.module-content .entitlement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.module-content .membership-card { display: flex; flex-direction: column; padding: 22px; background: #fff; border: 1px solid #e6e8f4; border-top: 4px solid #818cf8; border-radius: 16px; box-shadow: 0 4px 18px rgba(30,27,75,.06); transition: transform .15s, box-shadow .15s; }
+.module-content .membership-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(30,27,75,.12); }
+.module-content .membership-card-growth { border-top-color: #7c3aed; }
+.module-content .membership-card-enterprise { border-top-color: #1e1b4b; }
+.module-content .membership-card h3 { margin: 4px 0 14px; font-size: 22px; }
+.module-content .membership-scope { padding-left: 18px; line-height: 1.55; }
+.module-content .membership-scope li { margin-bottom: 8px; }
+.module-content .membership-scope-pending { color: #6b7090; }
+.module-content .membership-details { margin: auto 0 16px; padding-top: 10px; }
+.module-content .membership-details > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #eef0f8; font-size: 14px; }
+.module-content .membership-details dt { color: #6b7090; }
+.module-content .membership-details dd { margin: 0; text-align: right; }
+.module-content .status.placeholder { align-self: flex-start; padding: 5px 12px; border-radius: 99px; background: #eef0f8; color: #4b5072; font-size: 12px; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .module-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Fill the whole screen width */
+html, body { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+body { display: block !important; }
+body :has(.module-layout) { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.module-layout { width: 100% !important; max-width: none !important; margin: 0 !important; }
+.module-layout .module-content { width: 100% !important; max-width: none !important; margin: 0 !important; box-sizing: border-box; }
+.module-content > * { max-width: none !important; }

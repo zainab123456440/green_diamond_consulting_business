@@ -272,7 +272,7 @@ def edit_task_draft(
     output = validate_workflow_output(task["agent_role_id"], task["task_type"], body.draft_output)
     try:
         records = scope.database.request(
-            "PATCH",
+            "POST",
             "rpc/update_operation_one_draft_output",
             payload={
                 "target_organization_id": str(scope.organization_id),

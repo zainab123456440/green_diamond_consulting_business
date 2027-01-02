@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
@@ -27,6 +28,37 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const AVATARS: Record<string, string> = {
+  "executive-assistant": "EA",
+  "operations-manager": "OM",
+  hr: "HR",
+  "finance-operations": "FO",
+  "quality-documentation": "QD",
+};
+
+function label(key: string): string {
+  const text = key.replaceAll("_", " ").replaceAll("-", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function DraftView({ output }: { output: Record<string, unknown> }) {
+  return (
+    <div className="draft-view">
+      {typeof output.summary === "string" && <p>{output.summary}</p>}
+      <div className="draft-sections">
+        {Object.entries(output).map(([key, value]) =>
+          Array.isArray(value) && value.length > 0 ? (
+            <section key={key}>
+              <h4>{label(key)}</h4>
+              <ul>{value.map((item, index) => <li key={index}>{String(item)}</li>)}</ul>
+            </section>
+          ) : null,
+        )}
+      </div>
+    </div>
+  );
+}
+
 function initialValues(agent: OperationAgent, taskType: string): Record<string, unknown> {
   const values: Record<string, unknown> = { task_title: "", task_type: taskType };
   for (const field of agent.workflow.input_fields) {
@@ -44,7 +76,11 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
   const [tasks, setTasks] = useState<OperationTask[]>([]);
   const [tasksLoaded, setTasksLoaded] = useState(false);
   const [tasksLoading, setTasksLoading] = useState(false);
-  const [agentId, setAgentId] = useState(INITIAL_ROLE_ID);
+  const [agentId, setAgentId] = useState(() =>
+    typeof window === "undefined"
+      ? INITIAL_ROLE_ID
+      : new URLSearchParams(window.location.search).get("agent") ?? INITIAL_ROLE_ID,
+  );
   const [taskType, setTaskType] = useState("");
   const [complexity, setComplexity] = useState<Complexity>("routine");
   const [values, setValues] = useState<Record<string, unknown>>({});
@@ -54,7 +90,8 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
   const [notice, setNotice] = useState("");
   const [regeneratingTaskId, setRegeneratingTaskId] = useState("");
   const [editingDraftTaskId, setEditingDraftTaskId] = useState("");
-  const [draftJson, setDraftJson] = useState("");
+  const [edit, setEdit] = useState<Record<string, string>>({});
+  const [filter, setFilter] = useState<"all" | "draft" | "approved">("all");
 
   const isApprovalPage = sectionId === "approvals";
   const isDocumentationPage = sectionId === "documentation";
@@ -182,6 +219,7 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
         : await createOperationDraft(accessToken, organizationId, agent.id, activeTaskType, complexity, input);
       setNotice("Draft saved for human review. No external actions were taken.");
       setRegeneratingTaskId("");
+      setValues({});
       await refreshTasks();
       return result;
     } catch (caught) {
@@ -191,18 +229,21 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
     }
   }
 
-  async function handleSaveEdit(taskId: string) {
-    if (!accessToken || !organizationId) return;
+  async function handleSaveEdit(task: OperationTask) {
+    if (!accessToken || !organizationId || !task.draft_output) return;
     setBusy(true);
     setError("");
     setNotice("");
     try {
-      const parsed: unknown = JSON.parse(draftJson);
-      if (!isRecord(parsed)) throw new Error("Draft output must be a JSON object.");
-      await updateOperationDraft(accessToken, organizationId, taskId, parsed);
+      const output: Record<string, unknown> = { ...task.draft_output };
+      for (const [key, text] of Object.entries(edit)) {
+        output[key] = Array.isArray(output[key])
+          ? text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+          : text.trim();
+      }
+      await updateOperationDraft(accessToken, organizationId, task.id, output);
       setNotice("Your revised draft was saved. It remains unapproved.");
       setEditingDraftTaskId("");
-      setDraftJson("");
       await refreshTasks();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not save the revised draft.");
@@ -245,166 +286,173 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
   function startEditing(task: OperationTask) {
     if (!task.draft_output) return;
     setEditingDraftTaskId(task.id);
-    setDraftJson(JSON.stringify(task.draft_output, null, 2));
+    setEdit(
+      Object.fromEntries(
+        Object.entries(task.draft_output)
+          .filter(([key]) => key !== "status")
+          .map(([key, value]) => [key, Array.isArray(value) ? value.join("\n") : String(value)]),
+      ),
+    );
   }
 
-  const showTaskList = true;
-  const showWorkflowForm = !isApprovalPage;
+  function chooseAgent(id: string) {
+    const selected = catalog?.agents.find((item) => item.id === id);
+    if (!selected) return;
+    const firstTask = selected.workflow.task_types[0]?.id ?? "";
+    setAgentId(selected.id);
+    setTaskType(firstTask);
+    setValues(initialValues(selected, firstTask));
+    setRegeneratingTaskId("");
+    setEditingDraftTaskId("");
+  }
+
+  const isOverview = sectionId === "overview";
+  const showWorkflowForm =
+    sectionId === "agents" || isDocumentationPage || Boolean(regeneratingTaskId);
+  const pending = tasks.filter(
+    (task) => task.status === "draft" || task.status === "pending_approval",
+  );
+  const approvedCount = tasks.filter((task) => task.status === "approved").length;
   const displayedTasks = isApprovalPage
-    ? tasks.filter((task) => task.status === "draft" || task.status === "pending_approval")
+    ? pending
     : isDocumentationPage
       ? tasks.filter((task) => task.agent_role_id === "quality-documentation")
-      : tasks;
-  const reviewTaskCount = tasks.filter(
-    (task) => task.status === "draft" || task.status === "pending_approval",
-  ).length;
+      : isOverview
+        ? tasks.slice(0, 3)
+        : sectionId === "agents"
+          ? tasks.filter((task) => task.agent_role_id === agent?.id).slice(0, 5)
+          : tasks.filter((task) => filter === "all" || task.status === filter);
+  const count = (value: number) =>
+    !organizationId ? "–" : tasksLoaded ? String(value) : tasksLoading ? "…" : "–";
   const documentationRole = catalog?.agents.find((item) => item.id === "quality-documentation");
+  const agentName = (id: string) => catalog?.agents.find((item) => item.id === id)?.name ?? label(id);
+  const blocked = Boolean(agent && agent.workflow.admin_only && !isAdmin);
 
   return (
     <div className="operation-workbench">
-      {sectionId === "overview" && (
-        <section className="overview-panel" aria-labelledby="operation-overview-status-title">
-          <div className="overview-panel-heading">
-            <div>
-              <p className="eyebrow">MODULE DASHBOARD</p>
-              <h2 id="operation-overview-status-title">All Operation One components</h2>
-            </div>
-            <span className="mode-label">Advisory drafts · human review required</span>
-          </div>
-          <div className="overview-stat-grid">
-            <article className="overview-stat">
-              <p className="eyebrow">AGENTS & WORKFLOWS</p>
-              <strong>{catalog ? `${catalog.agents.length} roles` : "Loading"}</strong>
-              <p>All five role definitions and draft workflows</p>
-            </article>
-            <article className="overview-stat">
-              <p className="eyebrow">TASKS</p>
-              <strong>
-                {!accessToken || !organizationId
-                  ? "Sign-in required"
-                  : tasksLoaded
-                    ? String(tasks.length)
-                    : tasksLoading
-                      ? "Loading"
-                      : "Not loaded"}
-              </strong>
-              <p>Saved tenant tasks are never replaced with sample records</p>
-            </article>
-            <article className="overview-stat">
-              <p className="eyebrow">APPROVALS</p>
-              <strong>
-                {!accessToken || !organizationId
-                  ? "Organization required"
-                  : tasksLoaded
-                    ? String(reviewTaskCount)
-                    : tasksLoading
-                      ? "Loading"
-                      : "Not loaded"}
-              </strong>
-              <p>Drafts waiting for internal owner/admin review</p>
-            </article>
-            <article className="overview-stat">
-              <p className="eyebrow">DOCUMENTATION</p>
-              <strong>{documentationRole ? "Draft workflows available" : "Loading"}</strong>
-              <p>SOP, document audit, and change-log drafts; no document repository or publisher</p>
-            </article>
+      {accessToken && organizations.length > 0 && (
+        <div className="organization-bar">
+          <label>
+            Organization
+            <select
+              value={organizationId}
+              onChange={(event) => {
+                setOrganizationId(event.target.value);
+                setTasks([]);
+                setTasksLoaded(false);
+                setAgentId(INITIAL_ROLE_ID);
+                setTaskType("");
+                setValues({});
+                setRegeneratingTaskId("");
+                setEditingDraftTaskId("");
+              }}
+            >
+              {organizations.map((organization) => (
+                <option key={organization.id} value={organization.id}>
+                  {organization.name} · {organization.role}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {accessToken && organizations.length === 0 && (
+        <section className="panel">
+          <h2>Set up your organization</h2>
+          <form className="organization-create" onSubmit={handleCreateOrganization}>
+            <label htmlFor="operation-organization-name">Organization name</label>
+            <input
+              id="operation-organization-name"
+              maxLength={120}
+              minLength={1}
+              onChange={(event) => setOrganizationName(event.target.value)}
+              required
+              value={organizationName}
+            />
+            <button className="button" disabled={busy} type="submit">Create organization</button>
+          </form>
+        </section>
+      )}
+      {!accessToken && (
+        <p className="notice">Sign in to generate and save drafts. You can still look around.</p>
+      )}
+      {catalog && !catalog.draft_runtime_enabled && (
+        <p className="notice">AI drafting is not switched on yet. Add the OpenAI key on the server.</p>
+      )}
+      {error && <p className="notice error" role="alert">{error}</p>}
+      {notice && <p className="notice success" role="status">{notice}</p>}
+
+      {isOverview && (
+        <section className="stat-grid" aria-label="All Operation One components">
+          {[
+            { title: "AGENTS & WORKFLOWS", value: catalog ? String(catalog.agents.length) : "…", href: "/operation-one/agents" },
+            { title: "TASKS", value: count(tasks.length), href: "/operation-one/tasks" },
+            { title: "APPROVALS", value: count(pending.length), href: "/operation-one/approvals" },
+            { title: "DOCUMENTATION", value: documentationRole ? String(documentationRole.workflow.task_types.length) : "…", href: "/operation-one/documentation" },
+          ].map((stat) => (
+            <Link className="stat-card" href={stat.href} key={stat.title}>
+              <span>{stat.title}</span>
+              <strong>{stat.value}</strong>
+            </Link>
+          ))}
+        </section>
+      )}
+
+      {isOverview && (
+        <section aria-labelledby="operation-agents-title">
+          <h2 id="operation-agents-title" className="block-title">Your five agents</h2>
+          <div className="agent-tiles">
+            {catalog?.agents.map((item) => (
+              <Link className="agent-tile" href={`/operation-one/agents?agent=${item.id}`} key={item.id}>
+                <span className={`avatar avatar-${item.id}`} aria-hidden="true">{AVATARS[item.id]}</span>
+                <strong>{item.name}</strong>
+                <span>{item.role_focus}</span>
+                {item.workflow.admin_only && <em>Owner / admin</em>}
+              </Link>
+            ))}
           </div>
         </section>
       )}
 
-      <section className="organization-panel" aria-label="Organization workspace">
-        <div>
-          <p className="eyebrow">TENANT WORKSPACE</p>
-          <h2>Organization</h2>
+      {sectionId === "agents" && !regeneratingTaskId && (
+        <div className="agent-picker" role="group" aria-label="Choose an agent">
+          {visibleAgents.map((item) => (
+            <button
+              aria-pressed={agent?.id === item.id}
+              key={item.id}
+              onClick={() => chooseAgent(item.id)}
+              type="button"
+            >
+              <span className={`avatar avatar-${item.id}`} aria-hidden="true">{AVATARS[item.id]}</span>
+              {item.name}
+            </button>
+          ))}
         </div>
-        {accessToken ? (
-          organizations.length > 0 ? (
-            <label>
-              Active organization
-              <select
-                value={organizationId}
-                onChange={(event) => {
-                  setOrganizationId(event.target.value);
-                  setTasks([]);
-                  setTasksLoaded(false);
-                  setAgentId(INITIAL_ROLE_ID);
-                  setTaskType("");
-                  setValues({});
-                  setRegeneratingTaskId("");
-                  setEditingDraftTaskId("");
-                }}
-              >
-                {organizations.map((organization) => (
-                  <option key={organization.id} value={organization.id}>
-                    {organization.name} · {organization.role}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <form className="organization-create" onSubmit={handleCreateOrganization}>
-              <label htmlFor="operation-organization-name">Create an organization to use protected workflows</label>
-              <input
-                id="operation-organization-name"
-                maxLength={120}
-                minLength={1}
-                onChange={(event) => setOrganizationName(event.target.value)}
-                required
-                value={organizationName}
-              />
-              <button className="button" disabled={busy} type="submit">Create organization</button>
-            </form>
-          )
-        ) : (
-          <p className="notice">
-            Protected tasks require sign-in and an organization. Local preview only opens the UI; it does not
-            bypass backend authentication or tenant checks.
-          </p>
-        )}
-      </section>
-
-      {error && <p className="notice error" role="alert">{error}</p>}
-      {notice && <p className="notice success" role="status">{notice}</p>}
+      )}
 
       {showWorkflowForm && (
-        <section className="workflow-panel" aria-labelledby="operation-workflow-title">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">SAFE DRAFT WORKBENCH</p>
-              <h2 id="operation-workflow-title">
-                {regeneratingTaskId ? "Regenerate draft with new inputs" : "Create a role-specific draft"}
-              </h2>
-            </div>
-            <span className="mode-label">Human review required · no external actions</span>
-          </div>
-
-          {!catalog ? (
-            <p className="notice">Loading the five Operation One role contracts…</p>
+        <section className="panel" aria-labelledby="operation-workflow-title">
+          {!catalog || !agent ? (
+            <p className="notice">Loading agents…</p>
           ) : (
             <form className="workflow-form" onSubmit={handleGenerate}>
+              <div>
+                <h2 id="operation-workflow-title">
+                  {regeneratingTaskId ? "Create a new version" : `New draft with ${agent.name}`}
+                </h2>
+                <p className="muted">{agent.role_focus}</p>
+              </div>
               <div className="form-grid">
-                {!isDocumentationPage && (
-                  <label>
-                    Role
-                    <select
-                      onChange={(event) => {
-                        const selected = catalog?.agents.find((item) => item.id === event.target.value);
-                        if (!selected) return;
-                        const firstTask = selected.workflow.task_types[0]?.id ?? "";
-                        setAgentId(selected.id);
-                        setTaskType(firstTask);
-                        setValues(initialValues(selected, firstTask));
-                        setRegeneratingTaskId("");
-                        setEditingDraftTaskId("");
-                      }}
-                      value={agent?.id ?? ""}
-                    >
-                      {visibleAgents.map((item) => (
-                        <option key={item.id} value={item.id}>{item.name}</option>
-                      ))}
-                    </select>
-                  </label>
-                )}
+                <label>
+                  Task title
+                  <input
+                    maxLength={160}
+                    onChange={(event) => setValues((current) => ({ ...current, task_title: event.target.value }))}
+                    readOnly={Boolean(regeneratingTaskId)}
+                    required
+                    value={typeof values.task_title === "string" ? values.task_title : ""}
+                  />
+                </label>
                 <label>
                   Draft type
                   <select
@@ -419,191 +467,152 @@ export default function OperationOneWorkflows({ sectionId }: { sectionId: string
                     ))}
                   </select>
                 </label>
+                {agent.workflow.input_fields.filter((field) => !["task_title", "task_type"].includes(field.name)).map((field) =>
+                  field.type === "checkbox" ? (
+                    <label className="wide-field checkbox-field" key={field.name}>
+                      <input
+                        checked={values[field.name] === true}
+                        onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.checked }))}
+                        required
+                        type="checkbox"
+                      />
+                      {field.label}
+                    </label>
+                  ) : (
+                    <label className={field.type === "textarea" ? "wide-field" : ""} key={field.name}>
+                      {field.label}
+                      {field.type === "textarea" ? (
+                        <textarea
+                          maxLength={field.max_length}
+                          onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
+                          required={field.name !== "known_steps"}
+                          rows={4}
+                          value={typeof values[field.name] === "string" ? values[field.name] as string : ""}
+                        />
+                      ) : (
+                        <input
+                          maxLength={field.max_length}
+                          onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
+                          required
+                          value={typeof values[field.name] === "string" ? values[field.name] as string : ""}
+                        />
+                      )}
+                      {field.help && <small>{field.help}</small>}
+                    </label>
+                  ),
+                )}
                 <label>
-                  Model routing
-                  <select
-                    onChange={(event) => setComplexity(event.target.value as Complexity)}
-                    value={complexity}
-                  >
-                    <option value="routine">Routine · Luna</option>
-                    <option value="complex">Complex · Terra (explicit choice)</option>
+                  Detail level
+                  <select onChange={(event) => setComplexity(event.target.value as Complexity)} value={complexity}>
+                    <option value="routine">Standard</option>
+                    <option value="complex">In depth (uses the larger model)</option>
                   </select>
                 </label>
-                <label>
-                  Task title
-                  <input
-                    maxLength={160}
-                    onChange={(event) => setValues((current) => ({ ...current, task_title: event.target.value }))}
-                    readOnly={Boolean(regeneratingTaskId)}
-                    required
-                    value={typeof values.task_title === "string" ? values.task_title : ""}
-                  />
-                </label>
-                {agent?.workflow.input_fields.filter((field) => !["task_title", "task_type"].includes(field.name)).map((field) => (
-                  <label className={field.type === "textarea" ? "wide-field" : ""} key={field.name}>
-                    {field.label}
-                    {field.type === "textarea" ? (
-                      <textarea
-                        maxLength={field.max_length}
-                        onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
-                        rows={4}
-                        value={typeof values[field.name] === "string" ? values[field.name] as string : ""}
-                      />
-                    ) : field.type === "checkbox" ? (
-                      <span className="checkbox-field">
-                        <input
-                          checked={values[field.name] === true}
-                          onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.checked }))}
-                          type="checkbox"
-                        />
-                        {field.help ?? "Confirm the stated data boundary."}
-                      </span>
-                    ) : (
-                      <input
-                        maxLength={field.max_length}
-                        onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
-                        required
-                        value={typeof values[field.name] === "string" ? values[field.name] as string : ""}
-                      />
-                    )}
-                    {field.help && field.type !== "checkbox" && <small>{field.help}</small>}
-                  </label>
-                ))}
               </div>
-              {agent && (agent.workflow.admin_only && !isAdmin) && (
-                <p className="notice">This role is available only to an organization owner or admin.</p>
-              )}
+              {blocked && <p className="notice">Only an organization owner or admin can use this agent.</p>}
               <div className="workflow-actions">
-                <button
-                  className="button"
-                  disabled={busy || !accessToken || !organizationId || !agent || (agent.workflow.admin_only && !isAdmin)}
-                  type="submit"
-                >
+                <button className="button" disabled={busy || !accessToken || !organizationId || blocked} type="submit">
                   {busy ? "Working…" : regeneratingTaskId ? "Generate revised draft" : "Generate draft"}
                 </button>
                 {regeneratingTaskId && (
-                  <button
-                    className="secondary-button"
-                    onClick={() => setRegeneratingTaskId("")}
-                    type="button"
-                  >
-                    Cancel regeneration
+                  <button className="secondary-button" onClick={() => setRegeneratingTaskId("")} type="button">
+                    Cancel
                   </button>
                 )}
               </div>
-              <p className="privacy-note">
-                Do not enter personal or sensitive information. HR and Finance accept only the restricted,
-                generic inputs shown. Drafts are tenant-scoped and remain unapproved until an organization
-                owner or admin reviews them.
-              </p>
+              <details className="rules">
+                <summary>What this agent will not do</summary>
+                <ul>{agent.safety_boundaries.map((boundary) => <li key={boundary}>{boundary}</li>)}</ul>
+              </details>
             </form>
           )}
         </section>
       )}
 
-      {sectionId === "agents" || sectionId === "overview" || sectionId === "documentation" ? (
-        <section className="agent-grid" aria-label="Operation One role workflows">
-          {(isDocumentationPage
-            ? catalog?.agents.filter((item) => item.id === "quality-documentation")
-            : catalog?.agents
-          )?.map((item) => (
-            <article className="agent-card" key={item.id}>
-              <p className="eyebrow">
-                {item.workflow.admin_only ? "OWNER/ADMIN WORKFLOW" : "OPERATION ONE ROLE"}
-              </p>
-              <h3>{item.name}</h3>
-              <p>{item.role_focus}</p>
-              <p className="agent-boundary">{item.boundaries}</p>
-              <details className="agent-definition">
-                <summary>Role prompt and safety contract</summary>
-                <p><strong>Role prompt:</strong> {item.prompt}</p>
-                <p><strong>Review:</strong> Human approval required; no external actions.</p>
-                <ul>{item.safety_boundaries.map((boundary) => <li key={boundary}>{boundary}</li>)}</ul>
-              </details>
-            </article>
-          ))}
-        </section>
-      ) : null}
-
-      {showTaskList && (
-        <section className="task-list-panel" aria-labelledby="operation-tasks-title">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{isApprovalPage ? "REVIEW QUEUE" : "TENANT TASKS"}</p>
-              <h2 id="operation-tasks-title">{isApprovalPage ? "Drafts awaiting review" : "Saved Operation One drafts"}</h2>
-            </div>
+      <section aria-labelledby="operation-tasks-title">
+        <div className="block-heading">
+          <h2 id="operation-tasks-title" className="block-title">
+            {isApprovalPage ? "Waiting for review" : isOverview || sectionId === "agents" ? "Recent drafts" : "Saved drafts"}
+          </h2>
+          <div className="workflow-actions">
+            {sectionId === "tasks" &&
+              (["all", "draft", "approved"] as const).map((value) => (
+                <button aria-pressed={filter === value} className="chip" key={value} onClick={() => setFilter(value)} type="button">
+                  {value === "all" ? `All (${tasks.length})` : value === "draft" ? "Drafts" : `Approved (${approvedCount})`}
+                </button>
+              ))}
             <button className="secondary-button" disabled={busy || !accessToken || !organizationId} onClick={() => void refreshTasks()} type="button">
               Refresh
             </button>
           </div>
-          {!organizationId ? (
-            <p className="notice">Sign in and select or create an organization to load its tasks.</p>
-          ) : displayedTasks.length === 0 ? (
-            <p className="notice">No saved drafts are available in this organization yet.</p>
-          ) : (
-            <div className="task-list">
-              {displayedTasks.map((task) => (
-                <article className="task-card" key={task.id}>
-                  <div className="task-card-heading">
-                    <div>
-                      <p className="eyebrow">{task.agent_role_id.replaceAll("-", " ")} · {task.task_type ?? "manual task"}</p>
-                      <h3>{task.title}</h3>
-                    </div>
-                    <span className={`status ${task.status === "approved" ? "available" : "placeholder"}`}>{task.status.replaceAll("_", " ")}</span>
+        </div>
+        {displayedTasks.length === 0 ? (
+          <p className="empty-state">
+            {tasksLoading ? "Loading…" : isApprovalPage ? "Nothing is waiting for review." : "No drafts yet."}
+          </p>
+        ) : (
+          <div className="task-list">
+            {displayedTasks.map((task) => (
+              <article className="task-card" key={task.id}>
+                <div className="task-card-heading">
+                  <span className={`avatar avatar-${task.agent_role_id}`} aria-hidden="true">{AVATARS[task.agent_role_id]}</span>
+                  <div>
+                    <h3>{task.title}</h3>
+                    <p className="muted">
+                      {agentName(task.agent_role_id)} · {label(task.task_type ?? "manual task")} · {new Date(task.created_at).toLocaleDateString()}
+                    </p>
                   </div>
-                  {task.draft_output && (
-                    <div className="task-output">
-                      <strong>Advisory draft · {task.model ?? "model not recorded"}</strong>
-                      <pre>{JSON.stringify(task.draft_output, null, 2)}</pre>
-                    </div>
-                  )}
-                  {task.status === "draft" && (
-                    <div className="workflow-actions">
-                      {task.task_type && (
-                        <button className="secondary-button" disabled={busy || !accessToken} onClick={() => startRegeneration(task)} type="button">
-                          Regenerate with new inputs
-                        </button>
-                      )}
-                      {task.draft_output && (
-                        <button
-                          className="secondary-button"
-                          disabled={busy || !accessToken}
-                          onClick={() => startEditing(task)}
-                          type="button"
-                        >
-                          Revise draft JSON
-                        </button>
-                      )}
-                      {isAdmin && (
-                        <button className="button" disabled={busy || !accessToken} onClick={() => void handleApprove(task.id)} type="button">
-                          Approve internally
-                        </button>
-                      )}
-                    </div>
-                  )}
-                  {editingDraftTaskId === task.id && draftJson && (
-                    <div className="draft-editor">
-                      <label>
-                        Editable draft output (JSON)
-                        <textarea onChange={(event) => setDraftJson(event.target.value)} rows={12} value={draftJson} />
+                  <span className={`status ${task.status === "approved" ? "available" : "placeholder"}`}>{label(task.status)}</span>
+                </div>
+                {task.draft_output && editingDraftTaskId !== task.id && (
+                  <details>
+                    <summary>View draft</summary>
+                    <DraftView output={task.draft_output} />
+                  </details>
+                )}
+                {editingDraftTaskId === task.id && (
+                  <div className="draft-editor">
+                    {Object.entries(edit).map(([key, value]) => (
+                      <label key={key}>
+                        {label(key)}{Array.isArray(task.draft_output?.[key]) ? " (one per line)" : ""}
+                        <textarea
+                          onChange={(event) => setEdit((current) => ({ ...current, [key]: event.target.value }))}
+                          rows={4}
+                          value={value}
+                        />
                       </label>
-                      <div className="workflow-actions">
-                        <button className="button" disabled={busy} onClick={() => void handleSaveEdit(task.id)} type="button">
-                          Save revision
-                        </button>
-                        <button className="secondary-button" onClick={() => setEditingDraftTaskId("")} type="button">Cancel</button>
-                      </div>
+                    ))}
+                    <div className="workflow-actions">
+                      <button className="button" disabled={busy} onClick={() => void handleSaveEdit(task)} type="button">Save changes</button>
+                      <button className="secondary-button" onClick={() => setEditingDraftTaskId("")} type="button">Cancel</button>
                     </div>
-                  )}
-                  {task.status === "draft" && !isAdmin && (
-                    <p className="privacy-note">Approval is restricted to an organization owner or admin.</p>
-                  )}
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
+                  </div>
+                )}
+                {task.status === "draft" && !isOverview && editingDraftTaskId !== task.id && (
+                  <div className="workflow-actions">
+                    {isAdmin && (
+                      <button className="button" disabled={busy || !accessToken} onClick={() => void handleApprove(task.id)} type="button">
+                        Approve
+                      </button>
+                    )}
+                    {task.draft_output && (
+                      <button className="secondary-button" disabled={busy || !accessToken} onClick={() => startEditing(task)} type="button">
+                        Edit
+                      </button>
+                    )}
+                    {task.task_type && (
+                      <button className="secondary-button" disabled={busy || !accessToken} onClick={() => startRegeneration(task)} type="button">
+                        Regenerate
+                      </button>
+                    )}
+                    {!isAdmin && <span className="muted">An owner or admin approves drafts.</span>}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

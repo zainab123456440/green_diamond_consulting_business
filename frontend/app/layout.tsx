@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AuthGate from "../components/auth-gate";
 import "./globals.css";
+import "./workspace-theme.css";
 
 export const metadata: Metadata = {
   title: "Green Diamond",
